@@ -1,6 +1,6 @@
 /* global d3, topojson, maplibregl */
 
-/* Static bins of |% vs city mean|: ≤2 gray, then 2–5, 5–10, ≥10. Same hexes as the legend. */
+/* Static bins of |% vs rest-of-city mean|: ≤2 gray, then 2–5, 5–10, ≥10. Same hexes as the legend. */
 const NEAR_AVERAGE = "#8f8b84";
 const CHEAP_BINS = ["#bd7b67", "#a75039", "#8b2e1e"];
 const COSTLY_BINS = ["#5d8f9a", "#356875", "#14424e"];
@@ -189,6 +189,10 @@ function areaLabel() {
 
 function priceColHeading() {
   return t("colMeanPrice", { symbol: currencySymbol(), area: areaLabel() });
+}
+
+function medianColHeading() {
+  return t("colMedianPrice", { symbol: currencySymbol(), area: areaLabel() });
 }
 
 function applyStaticI18n() {
@@ -649,7 +653,7 @@ async function buildExportSvg() {
   root.appendChild(svgEl("rect", { width: "100%", height: "100%", fill: "#ffffff" }));
 
   let y = EXPORT_PAD + 8;
-  const titleSize = 72;
+  const titleSize = 108;
   const titleLines = wrapTextLines(
     title,
     EXPORT_CONTENT_W,
@@ -676,7 +680,7 @@ async function buildExportSvg() {
     root,
     ledeLines,
     EXPORT_PAD,
-    y + ledeSize + 28,
+    y + ledeSize + 44,
     ledeSize * 1.4,
     "export-body",
     ledeSize
@@ -771,11 +775,44 @@ function setupTooltip(stage) {
 
   function place(event, html) {
     const rect = stage.getBoundingClientRect();
+    const pad = 8;
+    const gap = 10;
+    const tipEl = tip.node();
+
     tip
       .html(html)
       .classed("is-on", true)
-      .style("left", `${event.clientX - rect.left}px`)
-      .style("top", `${event.clientY - rect.top}px`);
+      .classed("is-below", false)
+      .style("left", "0px")
+      .style("top", "0px");
+
+    const tw = tipEl.offsetWidth;
+    const th = tipEl.offsetHeight;
+    let x = event.clientX - rect.left + stage.scrollLeft;
+    let y = event.clientY - rect.top + stage.scrollTop;
+
+    const minX = pad + tw / 2;
+    const maxX = stage.clientWidth + stage.scrollLeft - pad - tw / 2;
+    x = Math.min(Math.max(x, minX), Math.max(minX, maxX));
+
+    const localY = y - stage.scrollTop;
+    const spaceAbove = localY - pad;
+    const spaceBelow = stage.clientHeight - localY - pad;
+    const below = spaceAbove < th + gap && spaceBelow >= spaceAbove;
+    if (below) {
+      // tip sits at y+gap … y+gap+th
+      const maxY = stage.scrollTop + stage.clientHeight - pad - gap - th;
+      y = Math.min(y, Math.max(stage.scrollTop + pad, maxY));
+    } else {
+      // tip sits at y-gap-th … y-gap
+      const minY = stage.scrollTop + pad + gap + th;
+      y = Math.max(y, minY);
+    }
+
+    tip
+      .classed("is-below", below)
+      .style("left", `${x}px`)
+      .style("top", `${y}px`);
   }
 
   stage.addEventListener("pointerdown", (event) => {
@@ -943,6 +980,66 @@ function projectRingPath(project, ring) {
   return started ? `${d}Z` : "";
 }
 
+function priceHistSpark(city) {
+  const hist = city?.price_histogram;
+  const counts = hist?.counts;
+  if (!counts?.length) {
+    return `<span class="price-hist-empty">—</span>`;
+  }
+
+  const width = 72;
+  const height = 28;
+  const padX = 1;
+  const padY = 2;
+  const gap = 1;
+  const n = counts.length;
+  const maxCount = Math.max(...counts, 1);
+  const innerW = width - padX * 2;
+  const barW = Math.max(1, (innerW - gap * (n - 1)) / n);
+  const chartH = height - padY * 2;
+  const edges = hist.edges || [];
+  const lo = edges[0];
+  const hi = edges[edges.length - 1];
+  const median = city.city_median_price_per_m2;
+  const title = t("histTitle", { area: areaLabel() });
+
+  const bars = counts
+    .map((count, i) => {
+      const h = (count / maxCount) * chartH;
+      const x = padX + i * (barW + gap);
+      const y = padY + (chartH - h);
+      return (
+        `<rect class="price-hist-bar" x="${x.toFixed(2)}" y="${y.toFixed(2)}" ` +
+        `width="${barW.toFixed(2)}" height="${Math.max(h, 0.5).toFixed(2)}" />`
+      );
+    })
+    .join("");
+
+  let medianLine = "";
+  if (
+    median != null &&
+    lo != null &&
+    hi != null &&
+    Number.isFinite(lo) &&
+    Number.isFinite(hi) &&
+    hi > lo
+  ) {
+    const tMed = Math.min(1, Math.max(0, (median - lo) / (hi - lo)));
+    const x = padX + tMed * innerW;
+    medianLine =
+      `<line class="price-hist-median" x1="${x.toFixed(2)}" y1="${padY}" ` +
+      `x2="${x.toFixed(2)}" y2="${(padY + chartH).toFixed(2)}" />`;
+  }
+
+  return (
+    `<svg class="price-hist-spark" width="${width}" height="${height}" ` +
+    `viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}" title="${title}">` +
+    bars +
+    medianLine +
+    `</svg>`
+  );
+}
+
 function studyAreaThumb(area) {
   const size = 56;
   const pad = 4;
@@ -1087,24 +1184,13 @@ async function main() {
   const mapFrame = document.querySelector(".map-frame") || stage;
   const tooltip = setupTooltip(mapFrame);
 
-  const frameW = Math.max(280, mapFrame.clientWidth || stage.clientWidth || 320);
-  // On narrow screens the map is 150% wide and pans sideways past the edges
-  const narrowMap = window.matchMedia("(max-width: 1242px)").matches;
-  const width = narrowMap ? Math.round(frameW * 1.5) : frameW;
-  // Keep the same aspect as width so the taller map grows with the 150% scale
-  const height = narrowMap
-    ? Math.max(Math.round(width * 0.74), 280)
-    : Math.min(
-        Math.max(Math.round(width * 0.74), 280),
-        Math.round(window.innerHeight * 0.66),
-        800
-      );
+  const width = Math.max(280, mapFrame.clientWidth || stage.clientWidth || 320);
+  const height = Math.min(
+    Math.max(Math.round(width * 0.74), 280),
+    Math.round(window.innerHeight * 0.72),
+    880
+  );
   svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
-  if (narrowMap) {
-    requestAnimationFrame(() => {
-      mapFrame.scrollLeft = Math.max(0, (mapFrame.scrollWidth - mapFrame.clientWidth) / 2);
-    });
-  }
 
   const projection = d3.geoMercator();
   const path = d3.geoPath(projection);
@@ -1584,6 +1670,7 @@ async function main() {
         population: marker.population,
         listings: city ? city.n_listings : null,
         price: city ? city.city_mean_price_per_m2 : null,
+        median: city ? city.city_median_price_per_m2 : null,
         city,
       };
     });
@@ -1624,6 +1711,8 @@ async function main() {
   function renderCityTable() {
     const head = document.querySelector("#price-col-head");
     if (head) head.textContent = priceColHeading();
+    const medianHead = document.querySelector("#median-col-head");
+    if (medianHead) medianHead.textContent = medianColHeading();
 
     const tbody = document.querySelector("#city-table-body");
     if (!tbody) return;
@@ -1634,6 +1723,8 @@ async function main() {
         const listings = row.listings != null ? formatNumber(row.listings) : "—";
         const price =
           row.price != null ? formatMoney(row.price, { withUnit: false }) : "—";
+        const median =
+          row.median != null ? formatMoney(row.median, { withUnit: false }) : "—";
         const empty = row.city ? "" : ' class="is-empty"';
         const active = activeStudyId === row.marker.id ? " is-active" : "";
         const hasPts = area?.points?.length ? "" : " is-disabled";
@@ -1647,6 +1738,8 @@ async function main() {
           `<td>${pop}</td>` +
           `<td>${listings}</td>` +
           `<td>${price}</td>` +
+          `<td>${median}</td>` +
+          `<td class="hist-cell">${priceHistSpark(row.city)}</td>` +
           `</tr>`
         );
       })
@@ -1752,6 +1845,8 @@ async function main() {
         `<a href="https://krisha.kz" target="_blank" rel="noopener">Krisha.kz</a>`;
       const ec =
         `<a href="https://europeancorrespondent.com/en/r/lifes-cheaper-in-the-east" target="_blank" rel="noopener">The European Correspondent</a>`;
+      const repo =
+        `<a href="https://github.com/Witold1/east-west-property-price" target="_blank" rel="noopener">github.com/Witold1/east-west-property-price</a>`;
       const totalListings = d3.sum(liveCities, (c) => c.n_listings || 0);
       meta.innerHTML =
         `<p>${t("footerAuthor", { site })}</p>` +
@@ -1760,7 +1855,8 @@ async function main() {
           ec,
           rate: KZT_PER_USD,
           n: formatNumber(totalListings),
-        })}</p>`;
+        })}</p>` +
+        `<p>${t("footerSourceCode", { repo })}</p>`;
     }
 
     const lede = document.querySelector(".lede");
@@ -1792,7 +1888,11 @@ async function main() {
       const tipHtml = (d) =>
         `<strong>${cityName(city.id, city.city)}, ${directionLabel(d.direction)}</strong><br>` +
         `${t("tooltipVsMean", { pct: formatPct(d.pct_vs_city_mean) })}<br>` +
-        `${formatMoney(d.mean_price_per_m2)}, n=${d.n}`;
+        `${t("tooltipPrices", {
+          mean: formatMoney(d.mean_price_per_m2),
+          median: formatMoney(d.median_price_per_m2),
+          n: d.n,
+        })}`;
 
       if (tooltip.canHover) {
         wedges

@@ -3,7 +3,7 @@ Scrape apartment sale pins from krisha.kz map AJAX endpoint.
 
 Example:
   python scripts/scrape_krisha_map.py karaganda \\
-    --lat 49.799977 --lon 73.125948 --radius-km 12
+    --lat 49.799977 --lon 73.125948 --radius-km 30
 """
 
 from __future__ import annotations

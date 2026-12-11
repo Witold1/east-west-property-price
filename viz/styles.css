@@ -18,7 +18,7 @@
   --near: #8f8b84;
   --neutral: #ebe4d9;
   --ring: #171a1c;
-  --shell-width: min(1180px, 95vw);
+  --shell-width: min(1200px, 96vw);
 }
 
 * {
@@ -180,21 +180,6 @@ h1 {
   display: block;
   overflow: hidden;
   vertical-align: top;
-}
-
-@media (max-width: 1242px) {
-  .map-frame {
-    width: calc(100% + 5vw);
-    margin-left: -2.5vw;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #map {
-    width: 150%;
-    max-width: none;
-  }
 }
 
 .country {
@@ -549,6 +534,10 @@ h1 {
   z-index: 5;
 }
 
+.tooltip.is-below {
+  transform: translate(-50%, 10px);
+}
+
 .tooltip.is-on {
   opacity: 1;
 }
@@ -617,10 +606,39 @@ h1 {
 .city-table td:nth-child(4),
 .city-table td:nth-child(5),
 .city-table td:nth-child(6),
+.city-table td:nth-child(7),
 .city-table th:nth-child(4),
 .city-table th:nth-child(5),
-.city-table th:nth-child(6) {
+.city-table th:nth-child(6),
+.city-table th:nth-child(7) {
   text-align: right;
+}
+
+.city-table td.hist-cell,
+.city-table th:nth-child(8) {
+  text-align: center;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.price-hist-spark {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.price-hist-bar {
+  fill: var(--costly-mid);
+}
+
+.price-hist-median {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.price-hist-empty {
+  color: rgba(23, 26, 28, 0.35);
 }
 
 .city-table td.rank-cell {

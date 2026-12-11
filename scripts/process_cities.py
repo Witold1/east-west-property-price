@@ -17,6 +17,7 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from shapely.geometry import Point, mapping, shape
 from shapely.ops import orient
@@ -31,6 +32,7 @@ BOUNDARY_DIR = ROOT / "data" / "geo" / "city_boundaries"
 RADIUS_KM = 10.0
 N_SECTORS = 16
 SECTOR_DEG = 360.0 / N_SECTORS
+N_HIST_BINS = 20
 ASTANA_ALLOWED_COORD_LEVELS = {"Address", "Complex"}
 STUDY_AREA_MODE = "city_polygon"  # "city_polygon" | "radius_km"
 
@@ -297,18 +299,30 @@ def load_map_json(cfg: dict, boundary=None) -> pd.DataFrame:
 def aggregate_city(city_id: str, cfg: dict, df: pd.DataFrame) -> dict:
     city_mean = float(df["price_per_m2"].mean())
     city_median = float(df["price_per_m2"].median())
+    city_std = float(df["price_per_m2"].std(ddof=1)) if len(df) > 1 else 0.0
 
     sectors = []
     for i, label in enumerate(DIRECTION_LABELS):
         part = df[df["sector"] == i]
+        rest = df[df["sector"] != i]
         n = int(len(part))
         if n == 0:
-            mean_ppm2 = median_ppm2 = pct_vs_mean = pct_vs_median = None
+            mean_ppm2 = median_ppm2 = std_ppm2 = pct_vs_mean = pct_vs_median = None
+            rest_mean = rest_median = None
         else:
             mean_ppm2 = float(part["price_per_m2"].mean())
             median_ppm2 = float(part["price_per_m2"].median())
-            pct_vs_mean = (mean_ppm2 / city_mean - 1.0) * 100.0
-            pct_vs_median = (median_ppm2 / city_median - 1.0) * 100.0
+            std_ppm2 = float(part["price_per_m2"].std(ddof=1)) if n > 1 else 0.0
+            # Compare to the rest of the city so this sector is not in the baseline twice.
+            if len(rest) == 0:
+                rest_mean = rest_median = pct_vs_mean = pct_vs_median = None
+            else:
+                rest_mean = float(rest["price_per_m2"].mean())
+                rest_median = float(rest["price_per_m2"].median())
+                pct_vs_mean = (mean_ppm2 / rest_mean - 1.0) * 100.0 if rest_mean else None
+                pct_vs_median = (
+                    (median_ppm2 / rest_median - 1.0) * 100.0 if rest_median else None
+                )
 
         compass_mid = i * SECTOR_DEG
         sectors.append(
@@ -319,13 +333,25 @@ def aggregate_city(city_id: str, cfg: dict, df: pd.DataFrame) -> dict:
                 "n": n,
                 "mean_price_per_m2": mean_ppm2,
                 "median_price_per_m2": median_ppm2,
+                "std_price_per_m2": std_ppm2,
+                "rest_mean_price_per_m2": rest_mean,
+                "rest_median_price_per_m2": rest_median,
+                # Kept name for viz compatibility; value is vs rest-of-city mean.
                 "pct_vs_city_mean": pct_vs_mean,
                 "pct_vs_city_median": pct_vs_median,
             }
         )
 
-    east = df[df["sector"].isin({4, 5, 6})]["price_per_m2"]
-    west = df[df["sector"].isin({12, 13, 14})]["price_per_m2"]
+    east_mask = df["sector"].isin({4, 5, 6})
+    west_mask = df["sector"].isin({12, 13, 14})
+    east = df.loc[east_mask, "price_per_m2"]
+    west = df.loc[west_mask, "price_per_m2"]
+    rest_of_east = df.loc[~east_mask, "price_per_m2"]
+    rest_of_west = df.loc[~west_mask, "price_per_m2"]
+
+    hist_counts, hist_edges = np.histogram(
+        df["price_per_m2"].to_numpy(dtype=float), bins=N_HIST_BINS
+    )
 
     return {
         "id": city_id,
@@ -338,16 +364,25 @@ def aggregate_city(city_id: str, cfg: dict, df: pd.DataFrame) -> dict:
         "n_listings": int(len(df)),
         "city_mean_price_per_m2": city_mean,
         "city_median_price_per_m2": city_median,
+        "city_std_price_per_m2": city_std,
+        "price_histogram": {
+            "counts": [int(c) for c in hist_counts],
+            "edges": [float(e) for e in hist_edges],
+        },
         "metric": "sale_price_per_m2_kzt",
         "currency": "KZT",
         "east_vs_west": {
             "east_mean": float(east.mean()) if len(east) else None,
             "west_mean": float(west.mean()) if len(west) else None,
             "east_pct_vs_city": (
-                (float(east.mean()) / city_mean - 1.0) * 100.0 if len(east) else None
+                (float(east.mean()) / float(rest_of_east.mean()) - 1.0) * 100.0
+                if len(east) and len(rest_of_east)
+                else None
             ),
             "west_pct_vs_city": (
-                (float(west.mean()) / city_mean - 1.0) * 100.0 if len(west) else None
+                (float(west.mean()) / float(rest_of_west.mean()) - 1.0) * 100.0
+                if len(west) and len(rest_of_west)
+                else None
             ),
             "east_cheaper_than_west": (
                 bool(east.mean() < west.mean()) if len(east) and len(west) else None

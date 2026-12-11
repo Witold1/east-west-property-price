@@ -32,14 +32,14 @@
     <header class="page-header">
       <h1 data-i18n="title">Cheaper side of town?</h1>
       <p class="lede" data-i18n="lede">
-        There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at a real-estate “wind rose” for the largest cities of Kazakhstan, a country in Central Asia.
+        There is a popular hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, industrialization or de-industrialization, and patches of massive new developments. Let’s look at real-estate “wind roses” for the largest cities of Kazakhstan, a country in Central Asia.
       </p>
     </header>
 
     <main class="stage">
       <div class="legend">
         <div class="legend-block legend-block--price">
-          <h2 data-i18n="legendPrice">Price per m² vs city average</h2>
+          <h2 data-i18n="legendPrice">price/m² sector vs rest of city</h2>
           <div class="legend-ends">
             <span class="legend-end legend-end--cheap" data-i18n="legendCheaper">← cheaper</span>
             <span class="legend-end legend-end--costly" data-i18n="legendCostlier">costlier →</span>
@@ -65,7 +65,7 @@
             height="78"
             aria-hidden="true"
           ></svg>
-          <span class="legend-size-note" data-i18n="legendCompassNote">16 segments</span>
+          <span class="legend-size-note" data-i18n="legendCompassNote">16 sectors</span>
         </div>
         <div class="legend-block legend-size-item legend-size-item--nested">
           <strong data-i18n="legendCircleSize">Circles</strong>
@@ -80,7 +80,7 @@
           <span class="legend-size-note" data-i18n="legendTotalListings">Total listings, 1000</span>
         </div>
         <div class="legend-block legend-size-item legend-size-item--petals">
-          <strong data-i18n="legendSegmentSize">Segments</strong>
+          <strong data-i18n="legendSectorSize">Sectors</strong>
           <svg class="legend-size-svg legend-petal-svg" viewBox="0 0 120 78" width="120" height="78" aria-hidden="true">
             <g transform="translate(22,70)">
               <g transform="rotate(45)">
@@ -96,7 +96,7 @@
               </g>
             </g>
           </svg>
-          <span class="legend-size-note" data-i18n="legendListingsPerSegment">Listings</span>
+          <span class="legend-size-note" data-i18n="legendListingsPerSector">Listings</span>
         </div>
       </div>
 
@@ -124,6 +124,8 @@
               <th scope="col" class="is-sortable" data-sort="population" data-i18n="colPopulation">Population</th>
               <th scope="col" class="is-sortable" data-sort="listings" data-i18n="colListings">Listings</th>
               <th scope="col" class="is-sortable" data-sort="price" id="price-col-head">Mean price, $ / m²</th>
+              <th scope="col" class="is-sortable" data-sort="median" id="median-col-head">Median, $ / m²</th>
+              <th scope="col" data-i18n="colDist">Dist.</th>
             </tr>
           </thead>
           <tbody id="city-table-body"></tbody>
