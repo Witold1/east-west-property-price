@@ -515,7 +515,7 @@ def main() -> None:
     (VIZ_DATA / "study_areas.json").write_text(
         json.dumps(study_areas, separators=(",", ":")), encoding="utf-8"
     )
-    (VIZ_DATA / "city_boundaries.geojson").write_text(
+    (PROCESSED / "city_boundaries.geojson").write_text(
         json.dumps(viz_boundaries, separators=(",", ":")), encoding="utf-8"
     )
     # Keep Astana-only file for backwards compatibility if present
@@ -524,11 +524,8 @@ def main() -> None:
             (PROCESSED / "astana_sectors.json").write_text(
                 json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8"
             )
-            (VIZ_DATA / "astana_sectors.json").write_text(
-                json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8"
-            )
     print(f"[OK] wrote viz/data/cities_sectors.json ({len(cities)} cities)")
-    print(f"[OK] wrote viz/data/study_areas.json + city_boundaries.geojson")
+    print(f"[OK] wrote viz/data/study_areas.json")
 
 
 if __name__ == "__main__":

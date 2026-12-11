@@ -18,7 +18,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW_CSV = ROOT / "data" / "astana_real_estate_dataset.csv"
 OUT_JSON = ROOT / "data" / "processed" / "astana_sectors.json"
-OUT_VIZ_JSON = ROOT / "viz" / "data" / "astana_sectors.json"
 OUT_LISTINGS = ROOT / "data" / "processed" / "astana_listings_clean.csv"
 
 # Approximate city centre (Baiterek / downtown Astana)
@@ -218,8 +217,6 @@ def main() -> None:
 
     text = json.dumps(payload, ensure_ascii=False, indent=2)
     OUT_JSON.write_text(text, encoding="utf-8")
-    OUT_VIZ_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_VIZ_JSON.write_text(text, encoding="utf-8")
 
     print(f"Listings kept: {payload['n_listings']}")
     print(f"City mean KZT/m²: {payload['city_mean_price_per_m2']:,.0f}")
@@ -229,7 +226,6 @@ def main() -> None:
         f"E {ew['east_pct_vs_city']:+.1f}% / W {ew['west_pct_vs_city']:+.1f}%"
     )
     print(f"Wrote {OUT_JSON.relative_to(ROOT)}")
-    print(f"Wrote {OUT_VIZ_JSON.relative_to(ROOT)}")
     print(f"Wrote {OUT_LISTINGS.relative_to(ROOT)}")
 
 

@@ -6,7 +6,6 @@
   --water-fill: #ebffff;
   --water-stroke: #ebffff;
   --ink: #171a1c;
-  --panel: rgba(255, 255, 255, 0.94);
   --font: "Manrope", system-ui, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
   --cheap: #8b2e1e;
@@ -16,41 +15,38 @@
   --costly-mid: #356875;
   --costly: #14424e;
   --near: #8f8b84;
-  --neutral: #ebe4d9;
-  --ring: #171a1c;
-  --shell-width: min(1200px, 96vw);
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
-  min-height: 100%;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
   font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.45;
 }
 
-body {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
+/* One centred column; % (not vw) so the Windows scrollbar doesn't skew the margins */
+.controls,
+.page-header,
+.stage,
+.page-footer {
+  width: min(1680px, 100% - 2rem);
+  margin-inline: auto;
 }
 
 .controls {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  width: var(--shell-width);
-  margin-inline: auto;
   padding: 0.625rem 0 0;
-  box-sizing: border-box;
 }
 
 .controls--bottom {
@@ -67,12 +63,8 @@ body {
 }
 
 .page-header {
-  position: relative;
-  width: var(--shell-width);
-  margin-inline: auto;
   padding: 0.85rem 0 0.5rem;
   text-align: center;
-  box-sizing: border-box;
 }
 
 .unit-cycle {
@@ -82,7 +74,6 @@ body {
   background: transparent;
   color: var(--ink);
   font: inherit;
-  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -111,7 +102,6 @@ body {
   background: transparent;
   color: rgba(23, 26, 28, 0.45);
   font: inherit;
-  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -134,10 +124,7 @@ body {
 h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 550;
   font-size: clamp(2.1rem, 5vw, 3.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
 }
 
 .page-header .lede {
@@ -146,15 +133,11 @@ h1 {
 }
 
 .stage {
-  width: var(--shell-width);
-  margin-inline: auto;
   padding: 0.5rem 0 1rem;
-  box-sizing: border-box;
 }
 
 .map-frame {
   position: relative;
-  width: 100%;
   overflow: hidden;
 }
 
@@ -174,12 +157,12 @@ h1 {
   color: var(--ink);
 }
 
+/* max-width is set from JS to the drawn size, so the map only ever scales down */
 #map {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  overflow: hidden;
-  vertical-align: top;
+  margin-inline: auto;
 }
 
 .country {
@@ -237,7 +220,6 @@ h1 {
 
 .city-label {
   font-family: var(--font);
-  font-weight: 500;
   fill: var(--ink);
   stroke: none;
   pointer-events: none;
@@ -246,14 +228,12 @@ h1 {
 .country-label {
   font-family: var(--font);
   font-style: italic;
-  font-weight: 500;
   fill: var(--ink);
   stroke: none;
   pointer-events: none;
 }
 
 .country-label--focus {
-  font-weight: 500;
   fill: var(--ink);
 }
 
@@ -301,7 +281,6 @@ h1 {
 
 .scale-bar-label {
   font-family: var(--font);
-  font-weight: 500;
   fill: var(--ink);
 }
 
@@ -336,26 +315,15 @@ h1 {
 }
 
 .legend {
-  position: relative;
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  gap: 0;
-  width: fit-content;
-  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
   margin: 0 0 0.65rem;
   padding: 0.55rem 0.85rem;
-  background: var(--panel);
-  backdrop-filter: blur(6px);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .legend-block--price {
-  flex: 0 0 auto;
-  width: 20.5rem;
-  min-width: 20.5rem;
+  flex: 0 0 20.5rem;
   padding-right: 1rem;
 }
 
@@ -373,7 +341,6 @@ h1 {
 .legend h2 {
   margin: 0 0 0.35rem;
   font-size: 1rem;
-  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -389,7 +356,6 @@ h1 {
   position: relative;
   height: 1.2em;
   font-size: 1rem;
-  line-height: 1.2;
 }
 
 .legend-scale span {
@@ -437,13 +403,11 @@ h1 {
 }
 
 .legend-size-item strong {
-  font-weight: 500;
   white-space: nowrap;
 }
 
 .legend-size-note {
   display: block;
-  line-height: 1.3;
   white-space: nowrap;
 }
 
@@ -456,14 +420,12 @@ h1 {
 .legend-nested-label {
   font-family: var(--font);
   font-size: 1rem;
-  font-weight: 500;
   fill: var(--ink);
 }
 
 .legend-petal-caption {
   font-family: var(--font);
   font-size: 1rem;
-  font-weight: 500;
   fill: var(--ink);
 }
 
@@ -490,10 +452,6 @@ h1 {
   fill: none;
 }
 
-.legend-size-item--compass {
-  min-width: 9.5rem;
-}
-
 .legend-dir-wedge {
   fill: none;
   stroke: rgba(28, 33, 36, 0.7);
@@ -504,7 +462,6 @@ h1 {
 .legend-dir-label {
   font-family: var(--font);
   font-size: 0.72rem;
-  font-weight: 500;
   fill: var(--ink);
   text-anchor: middle;
   dominant-baseline: middle;
@@ -512,12 +469,10 @@ h1 {
 
 .legend-dir-label--cardinal {
   font-size: 0.95rem;
-  font-weight: 600;
 }
 
 .legend-dir-label--ordinal {
   font-size: 0.8rem;
-  font-weight: 600;
 }
 
 .tooltip {
@@ -543,12 +498,8 @@ h1 {
 }
 
 .city-table-wrap {
-  position: relative;
-  z-index: 1;
   margin: 1.25rem 0 0.25rem;
   padding-top: 0.25rem;
-  clear: both;
-  background: var(--bg);
   overflow-x: auto;
 }
 
@@ -568,7 +519,6 @@ h1 {
 
 .city-table th {
   font-family: var(--font-display);
-  font-weight: 600;
 }
 
 .city-table th.is-sortable {
@@ -588,7 +538,6 @@ h1 {
   margin-left: 0.3em;
   opacity: 0.35;
   font-family: var(--font);
-  font-weight: 500;
 }
 
 .city-table th.is-sortable.is-sorted-asc::after {
@@ -720,7 +669,6 @@ body.modal-open {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.15rem;
-  font-weight: 600;
 }
 
 .modal-close {
@@ -800,11 +748,7 @@ body.modal-open {
 }
 
 .page-footer {
-  width: var(--shell-width);
-  margin-inline: auto;
   padding: 0.5rem 0 1.5rem;
-  text-align: left;
-  box-sizing: border-box;
 }
 
 .page-footer p {
@@ -817,5 +761,40 @@ body.modal-open {
 
 .page-footer a {
   color: inherit;
+}
+
+/* Phones: price scale on its own row, the three size keys share the next one */
+@media (max-width: 40rem) {
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: 0;
+  }
+
+  .legend-block--price {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .legend-size-item {
+    min-width: 0;
+    padding-left: 0.6rem;
+  }
+
+  .legend-block--price + .legend-size-item {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .legend-size-item strong,
+  .legend-size-note {
+    white-space: normal;
+  }
+
+  .tooltip {
+    width: max-content;
+    max-width: 16rem;
+    white-space: normal;
+  }
 }
 

@@ -200,12 +200,7 @@ function applyStaticI18n() {
   document.title = t("docTitle");
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    if (!key) return;
-    if (el instanceof SVGTextElement || el.tagName === "text") {
-      el.textContent = t(key);
-    } else {
-      el.textContent = t(key);
-    }
+    if (key) el.textContent = t(key);
   });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
     const key = el.getAttribute("data-i18n-aria");
@@ -216,15 +211,6 @@ function applyStaticI18n() {
   if (priceLegend) {
     priceLegend.textContent = areaUnit === "sqft" ? t("legendPriceSqft") : t("legendPrice");
   }
-  // Area toggle button labels
-  document.querySelectorAll('.segmented[data-i18n-aria="ariaArea"] button').forEach((btn) => {
-    if (btn.dataset.area === "m2") btn.textContent = t("areaM2");
-    if (btn.dataset.area === "sqft") btn.textContent = t("areaSqft");
-  });
-  document.querySelectorAll('.segmented[data-i18n-aria="ariaMapMode"] button').forEach((btn) => {
-    if (btn.dataset.map === "context") btn.textContent = t("mapModeContext");
-    if (btn.dataset.map === "region") btn.textContent = t("mapModeRegion");
-  });
 }
 
 /** @param {number|null|undefined} vKztPerM2 price in KZT per m² */
@@ -307,8 +293,8 @@ const MAP_EXPORT_CSS = `
   .water, .water--sea, .water--lagoon { fill: #ebffff; stroke: #ebffff; stroke-width: 0.5; stroke-linejoin: round; }
   .city-leader { stroke: #171a1c; stroke-width: 1; fill: none; stroke-linejoin: miter; stroke-linecap: butt; }
   .city-anchor { fill: #171a1c; stroke: #ffffff; stroke-width: 1.25; }
-  .city-label, .scale-bar-label { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; stroke: none; }
-  .country-label, .country-label--focus { font-family: Manrope, system-ui, sans-serif; font-style: italic; font-weight: 500; fill: #171a1c; stroke: none; }
+  .city-label, .scale-bar-label { font-family: Manrope, system-ui, sans-serif; fill: #171a1c; stroke: none; }
+  .country-label, .country-label--focus { font-family: Manrope, system-ui, sans-serif; font-style: italic; fill: #171a1c; stroke: none; }
   .rose-ring { fill: none; stroke: #000; stroke-width: 1.15; stroke-dasharray: 3.5 6; }
   .placeholder-wedge { fill: rgba(201, 206, 212, 0.35); stroke: rgba(28, 33, 36, 0.12); stroke-width: 0.5; }
   .placeholder-ring { fill: none; stroke: #000; stroke-width: 1.1; stroke-dasharray: 3.5 6; }
@@ -319,11 +305,11 @@ const MAP_EXPORT_CSS = `
   .locator-land { fill: #b9b5ab; stroke: none; }
   .locator-land--focus { fill: #ddd9d0; }
   .locator-highlight { fill: none; stroke: #171a1c; stroke-width: 1; }
-  .export-title { font-family: Fraunces, Georgia, serif; font-weight: 550; fill: #171a1c; }
-  .export-body { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; }
-  .export-muted { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; }
+  .export-title { font-family: Fraunces, Georgia, serif; fill: #171a1c; }
+  .export-body { font-family: Manrope, system-ui, sans-serif; fill: #171a1c; }
+  .export-muted { font-family: Manrope, system-ui, sans-serif; fill: #171a1c; }
   .legend-petal { fill: none; stroke: rgba(28, 33, 36, 0.7); stroke-width: 1.15; stroke-dasharray: 3 2.5; }
-  .legend-petal-caption, .legend-dir-label, .legend-nested-label { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; }
+  .legend-petal-caption, .legend-dir-label, .legend-nested-label { font-family: Manrope, system-ui, sans-serif; fill: #171a1c; }
   .legend-dir-wedge { fill: none; stroke: rgba(28, 33, 36, 0.7); stroke-width: 1.15; stroke-dasharray: 3 2.5; }
   .legend-ring { fill: none; stroke: rgba(28, 33, 36, 0.55); stroke-width: 1; }
 `;
@@ -354,7 +340,7 @@ async function loadEmbeddedExportFontsCss() {
   if (embeddedExportFontsCss != null) return embeddedExportFontsCss;
   try {
     const cssUrl =
-      "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550&family=Manrope:ital,wght@0,500;1,500&display=swap";
+      "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Manrope:ital,wght@0,400;1,400&display=swap";
     let cssText = await fetch(cssUrl).then((r) => {
       if (!r.ok) throw new Error(`font css ${r.status}`);
       return r.text();
@@ -592,6 +578,7 @@ function prepareMapClone(source) {
   clone.removeAttribute("aria-label");
   clone.removeAttribute("width");
   clone.removeAttribute("height");
+  clone.removeAttribute("style");
   clone.removeAttribute("id");
   clone.querySelectorAll(".is-active").forEach((el) => el.classList.remove("is-active"));
 
@@ -657,14 +644,14 @@ async function buildExportSvg() {
   const titleLines = wrapTextLines(
     title,
     EXPORT_CONTENT_W,
-    `550 ${titleSize}px Fraunces, Georgia, serif`
+    `${titleSize}px Fraunces, Georgia, serif`
   );
   y = appendTextBlock(
     root,
     titleLines,
     EXPORT_WIDTH / 2,
     y + titleSize * 0.85,
-    titleSize * 1.05,
+    titleSize,
     "export-title",
     titleSize,
     "middle"
@@ -674,14 +661,14 @@ async function buildExportSvg() {
   const ledeLines = wrapTextLines(
     lede,
     EXPORT_CONTENT_W,
-    `500 ${ledeSize}px Manrope, system-ui, sans-serif`
+    `${ledeSize}px Manrope, system-ui, sans-serif`
   );
   y = appendTextBlock(
     root,
     ledeLines,
     EXPORT_PAD,
     y + ledeSize + 44,
-    ledeSize * 1.4,
+    ledeSize * 1.35,
     "export-body",
     ledeSize
   );
@@ -697,7 +684,7 @@ async function buildExportSvg() {
   y += mapExport.height + 36;
 
   const footerSize = 24;
-  const footerFont = `500 ${footerSize}px Manrope, system-ui, sans-serif`;
+  const footerFont = `${footerSize}px Manrope, system-ui, sans-serif`;
   for (const para of footerLines) {
     const lines = wrapTextLines(para, EXPORT_CONTENT_W, footerFont);
     y = appendTextBlock(
@@ -705,7 +692,7 @@ async function buildExportSvg() {
       lines,
       EXPORT_PAD,
       y + footerSize,
-      footerSize * 1.4,
+      footerSize * 1.35,
       "export-body",
       footerSize
     );
@@ -1077,20 +1064,212 @@ function studyAreaThumb(area) {
   );
 }
 
+/** Map padding as a share of the frame: [left & right each, top, bottom] */
+const MAP_PAD = {
+  region: [0.03, 0.05, 0.05],
+  // Wider sides keep a neighbour fringe and room for the locator
+  context: [0.07, 0.035, 0.012],
+};
+/** Short wide screens: keep the whole map within this share of the viewport height */
+const MAP_MAX_VIEWPORT_H = 0.99;
+const KM_PER_MILE = 1.609344;
+/** Eurasia crop: Europe → just past eastern Kazakhstan */
+const LOCATOR_BOUNDS = [[18, 12], [100, 68]];
+/** Screen y grows downward. x/y is a direction; extra is pixels beyond the rose radius. */
+const NUDGE = {
+  taraz: { x: 0.98, y: -0.19, extra: 8 },
+  semey: { x: -0.64, y: -0.77, extra: -14 },
+  karaganda: { x: 0.87, y: 0.49, extra: -10 },
+};
+/** Keep neighbour pieces that touch the KZ frame */
+const FRINGE = { minLon: 40, maxLon: 96, minLat: 38, maxLat: 58 };
+
+function syncSegmented(selector, isOn) {
+  document.querySelectorAll(selector).forEach((btn) => {
+    const on = isOn(btn);
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+// Do NOT drop by lon-span: Russia's mainland crosses the antimeridian and would vanish.
+function regionalizeFeature(feature) {
+  const geom = feature?.geometry;
+  if (!geom) return feature;
+  const polys =
+    geom.type === "Polygon"
+      ? [geom.coordinates]
+      : geom.type === "MultiPolygon"
+        ? geom.coordinates
+        : [];
+  const inFringe = (c) =>
+    c[0] >= FRINGE.minLon &&
+    c[0] <= FRINGE.maxLon &&
+    c[1] >= FRINGE.minLat &&
+    c[1] <= FRINGE.maxLat;
+  const kept = polys.filter((poly) => poly.some((ring) => ring.some(inFringe)));
+  if (!kept.length) return null;
+  return {
+    ...feature,
+    geometry:
+      kept.length === 1
+        ? { type: "Polygon", coordinates: kept[0] }
+        : { type: "MultiPolygon", coordinates: kept },
+  };
+}
+
+function syncLeader(leader, anchor, dx, dy, radius) {
+  const shift = Math.hypot(dx, dy);
+  if (shift < 4) {
+    leader.attr("display", "none");
+    anchor.attr("display", "none");
+    return;
+  }
+  const ux = dx / shift;
+  const uy = dy / shift;
+  const end = Math.max(3.2, shift - radius);
+  leader
+    .attr("display", null)
+    .attr("x1", ux * 3.2)
+    .attr("y1", uy * 3.2)
+    .attr("x2", ux * end)
+    .attr("y2", uy * end);
+  anchor.attr("display", null);
+}
+
+function drawLocator(svg, countries, fitFeatures, width, height) {
+  const locW = Math.min(168, Math.max(128, width * 0.17));
+  const locH = Math.round(locW * 0.7);
+  const locPad = 2;
+  const locY = height - locH;
+  if (locY < 0) return;
+
+  const loc = svg
+    .append("g")
+    .attr("class", "locator")
+    .attr("transform", `translate(0, ${locY.toFixed(1)})`)
+    .attr("aria-hidden", "true");
+
+  loc.append("rect").attr("class", "locator-frame").attr("width", locW).attr("height", locH);
+
+  // Zoom a normal Mercator onto the window, then stroke Kazakhstan.
+  // Corners, not a polygon: a ring's spherical winding can mean "the rest of the globe".
+  const [[minLon, minLat], [maxLon, maxLat]] = LOCATOR_BOUNDS;
+  const locProjection = d3
+    .geoMercator()
+    .fitExtent(
+      [
+        [locPad, locPad],
+        [locW - locPad, locH - locPad],
+      ],
+      {
+        type: "MultiPoint",
+        coordinates: [
+          [minLon, minLat],
+          [maxLon, minLat],
+          [maxLon, maxLat],
+          [minLon, maxLat],
+        ],
+      }
+    )
+    .clipExtent([
+      [0, 0],
+      [locW, locH],
+    ]);
+  const locPath = d3.geoPath(locProjection);
+  const land = loc.append("g");
+  land
+    .selectAll("path")
+    .data(
+      countries.features
+        .slice()
+        .sort((a, b) => Number(Number(a.id) === 398) - Number(Number(b.id) === 398))
+    )
+    .join("path")
+    .attr("class", (d) =>
+      Number(d.id) === 398 ? "locator-land locator-land--focus" : "locator-land"
+    )
+    .attr("d", locPath);
+
+  // Black rect = main map extent (KZ + neighbours), not KZ alone
+  const [[x0, y0], [x1, y1]] = locPath.bounds(fitFeatures);
+  const boxPad = 1;
+  land
+    .append("rect")
+    .attr("class", "locator-highlight")
+    .attr("x", x0 - boxPad)
+    .attr("y", y0 - boxPad)
+    .attr("width", x1 - x0 + boxPad * 2)
+    .attr("height", y1 - y0 + boxPad * 2);
+
+  loc.append("rect").attr("class", "locator-border").attr("width", locW).attr("height", locH);
+}
+
+function drawScaleBar(svg, projection, path, fitFeatures, width, height, labelSize) {
+  const [, [x1, y1]] = path.bounds(fitFeatures); // bottom-right of fitted geography
+  const maxPx = Math.min(140, Math.max(80, (x1 - 24) * 0.28));
+  const yRef = Math.min(height - 40, Math.max(40, y1 - 36));
+  const xRight = Math.min(width - 24, x1 - 8);
+  const a = projection.invert([xRight - maxPx, yRef]);
+  const b = projection.invert([xRight, yRef]);
+  if (!a || !b) return;
+  const spanKm = d3.geoDistance(a, b) * 6371;
+  if (!(spanKm > 0)) return;
+
+  const useMiles = areaUnit === "sqft";
+  const span = useMiles ? spanKm / KM_PER_MILE : spanKm;
+  const candidates = useMiles
+    ? [25, 50, 100, 150, 200, 300, 500]
+    : [50, 100, 200, 250, 500, 750, 1000];
+  let nice = candidates[0];
+  for (const c of candidates) {
+    if (c <= span) nice = c;
+    else break;
+  }
+  const barPx = (nice / span) * maxPx;
+  if (!(barPx > 12)) return;
+
+  const g = svg
+    .append("g")
+    .attr("class", "scale-bar")
+    .attr(
+      "transform",
+      `translate(${Math.max(16, xRight - barPx).toFixed(1)}, ${(height - 14).toFixed(1)})`
+    )
+    .attr("aria-hidden", "true");
+  g.append("line").attr("class", "scale-bar-line").attr("x2", barPx);
+  for (const x of [0, barPx]) {
+    g.append("line")
+      .attr("class", "scale-bar-tick")
+      .attr("x1", x)
+      .attr("x2", x)
+      .attr("y1", -5)
+      .attr("y2", 5);
+  }
+  g.append("text")
+    .attr("class", "scale-bar-label")
+    .attr("x", barPx / 2)
+    .attr("y", -7)
+    .attr("text-anchor", "middle")
+    .attr("font-size", labelSize * 0.85)
+    .text(t(useMiles ? "scaleMi" : "scaleKm", { n: nice }));
+}
+
 async function main() {
-  const [topology, bundle, water, studyAreas, i18n] = await Promise.all([
+  const [topology, bundle, water, i18n] = await Promise.all([
     loadJSON("./data/countries-50m.json"),
     loadJSON("./data/cities_sectors.json"),
     loadJSON("./data/water_bodies.geojson"),
-    loadJSON("./data/study_areas.json"),
     loadJSON("./i18n.json"),
   ]);
   i18nCatalog = i18n;
+  // Filled in after first paint: ~6 MB, only needed by table thumbnails and the modal
+  let studyAreas = { cities: {} };
+
   const savedLang = localStorage.getItem("viz-lang");
   if (savedLang && i18nCatalog[savedLang]) lang = savedLang;
   const savedMap = localStorage.getItem("viz-map-mode");
   if (savedMap === "context" || savedMap === "region") mapMode = savedMap;
-  const isRegion = mapMode === "region";
 
   // English stays first. Russian and Kazakh swap so neither looks preferred.
   const langGroup = document.querySelector('.segmented[data-i18n-aria="ariaLanguage"]');
@@ -1109,318 +1288,232 @@ async function main() {
   }
   syncUnitButtons();
   applyStaticI18n();
-  document.querySelectorAll('.segmented[data-i18n-aria="ariaLanguage"] button').forEach((btn) => {
-    const on = btn.dataset.lang === lang;
-    btn.classList.toggle("is-active", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-  });
-  document.querySelectorAll('.segmented[data-i18n-aria="ariaMapMode"] button').forEach((btn) => {
-    const on = btn.dataset.map === mapMode;
-    btn.classList.toggle("is-active", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-  });
+  syncSegmented('.segmented[data-i18n-aria="ariaLanguage"] button', (b) => b.dataset.lang === lang);
+  syncSegmented('.segmented[data-i18n-aria="ariaMapMode"] button', (b) => b.dataset.map === mapMode);
 
   const byId = new Map((bundle.cities || []).map((c) => [c.id, c]));
   const liveCities = bundle.cities || [];
-
+  const maxListings = d3.max(liveCities, (c) => c.n_listings) || 1;
   const countries = topojson.feature(topology, topology.objects.countries);
-  const fitIds = isRegion ? FIT_IDS_REGION : FIT_IDS_CONTEXT;
-  const mapIds = isRegion ? new Set(CA_IDS) : new Set([...CA_IDS, ...NEIGHBOR_IDS]);
-  // Keep neighbour pieces that actually touch the KZ frame.
-  // Do NOT drop by lon-span: Russia's mainland crosses the antimeridian and would vanish.
-  const FRINGE = { minLon: 40, maxLon: 96, minLat: 38, maxLat: 58 };
-  function regionalizeFeature(feature) {
-    const geom = feature?.geometry;
-    if (!geom) return feature;
-    const polys =
-      geom.type === "Polygon"
-        ? [geom.coordinates]
-        : geom.type === "MultiPolygon"
-          ? geom.coordinates
-          : [];
-    const kept = [];
-    for (const poly of polys) {
-      let hit = false;
-      for (const ring of poly) {
-        for (const c of ring) {
-          if (
-            c[0] >= FRINGE.minLon &&
-            c[0] <= FRINGE.maxLon &&
-            c[1] >= FRINGE.minLat &&
-            c[1] <= FRINGE.maxLat
-          ) {
-            hit = true;
-            break;
-          }
-        }
-        if (hit) break;
-      }
-      if (hit) kept.push(poly);
-    }
-    if (!kept.length) return null;
-    return {
-      ...feature,
-      geometry:
-        kept.length === 1
-          ? { type: "Polygon", coordinates: kept[0] }
-          : { type: "MultiPolygon", coordinates: kept },
+
+  const layoutCache = new Map();
+  function mapLayout(mode) {
+    if (layoutCache.has(mode)) return layoutCache.get(mode);
+    const region = mode === "region";
+    const fitIds = region ? FIT_IDS_REGION : FIT_IDS_CONTEXT;
+    const mapIds = region ? new Set(CA_IDS) : new Set([...CA_IDS, ...NEIGHBOR_IDS]);
+    const features = countries.features
+      .filter((f) => mapIds.has(Number(f.id)))
+      .map((f) => (!region && NEIGHBOR_IDS.has(Number(f.id)) ? regionalizeFeature(f) : f))
+      .filter(Boolean)
+      .sort((a, b) => Number(Number(a.id) === 398) - Number(Number(b.id) === 398));
+    const fit = {
+      type: "FeatureCollection",
+      features: features.filter((f) => fitIds.has(Number(f.id))),
     };
+    const mesh = topojson.mesh(topology, topology.objects.countries, (a, b) => {
+      const aid = Number(a.id);
+      const bid = Number(b.id);
+      return aid !== bid && mapIds.has(aid) && mapIds.has(bid);
+    });
+    const [[x0, y0], [x1, y1]] = d3
+      .geoPath(d3.geoMercator().fitWidth(1000, fit))
+      .bounds(fit);
+    const layout = { region, features, fit, mesh, aspect: (x1 - x0) / (y1 - y0) };
+    layoutCache.set(mode, layout);
+    return layout;
   }
-  const mapFeatures = countries.features
-    .filter((f) => mapIds.has(Number(f.id)))
-    .map((f) =>
-      !isRegion && NEIGHBOR_IDS.has(Number(f.id)) ? regionalizeFeature(f) : f
-    )
-    .filter(Boolean)
-    .sort((a, b) => Number(Number(a.id) === 398) - Number(Number(b.id) === 398));
-  const fitFeatures = {
-    type: "FeatureCollection",
-    features: mapFeatures.filter((f) => fitIds.has(Number(f.id))),
-  };
-  const activeCountryLabels = isRegion ? [] : COUNTRY_LABELS;
 
   const svg = d3.select("#map");
-  const stage = document.querySelector(".stage");
-  const mapFrame = document.querySelector(".map-frame") || stage;
+  const mapFrame = document.querySelector(".map-frame");
   const tooltip = setupTooltip(mapFrame);
 
-  const width = Math.max(280, mapFrame.clientWidth || stage.clientWidth || 320);
-  const height = Math.min(
-    Math.max(Math.round(width * 0.74), 280),
-    Math.round(window.innerHeight * 0.72),
-    880
-  );
-  svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
-
-  const projection = d3.geoMercator();
-  const path = d3.geoPath(projection);
-  const padX = isRegion
-    ? Math.max(16, Math.round(width * 0.03))
-    : Math.max(4, Math.round(width * 0.008));
-  const padTop = isRegion
-    ? Math.max(20, Math.round(height * 0.05))
-    : Math.max(18, Math.round(height * 0.035));
-  const padBottom = isRegion
-    ? Math.max(20, Math.round(height * 0.05))
-    : Math.max(6, Math.round(height * 0.012));
-  projection.fitExtent(
-    [
-      [padX, padTop],
-      [width - padX, height - padBottom],
-    ],
-    fitFeatures
-  );
-  // Crop neighbour fringe to the SVG frame (Mercator already cuts the antimeridian)
-  projection.clipExtent([
-    [0, 0],
-    [width, height],
-  ]);
-
-  const mapLayer = svg.append("g").attr("class", "map-layer");
-  mapLayer
-    .selectAll("path.country")
-    .data(mapFeatures)
-    .join("path")
-    .attr("class", (d) => (Number(d.id) === 398 ? "country is-focus" : "country"))
-    .attr("d", path);
-
-  mapLayer
-    .selectAll("path.water")
-    .data(water.features)
-    .join("path")
-    .attr("class", (d) => `water water--${d.properties.kind || "lake"}`)
-    .attr("d", path);
-
-  const countryMesh = topojson.mesh(topology, topology.objects.countries, (a, b) => {
-    const aid = Number(a.id);
-    const bid = Number(b.id);
-    return aid !== bid && mapIds.has(aid) && mapIds.has(bid);
-  });
-  mapLayer.append("path").datum(countryMesh).attr("class", "country-mesh").attr("d", path);
-
-  const countryLabels = mapLayer.append("g").attr("class", "country-labels").attr("aria-hidden", "true");
-  countryLabels
-    .selectAll("text")
-    .data(activeCountryLabels)
-    .join("text")
-    .attr("class", (d) => (d.focus ? "country-label country-label--focus" : "country-label"))
-    .attr("data-country-id", (d) => d.id)
-    .attr("text-anchor", "middle")
-    .attr("dominant-baseline", "middle")
-    .attr("x", (d) => {
-      const p = projection([d.lon, d.lat]);
-      return p ? p[0] : -999;
-    })
-    .attr("y", (d) => {
-      const p = projection([d.lon, d.lat]);
-      return p ? p[1] : -999;
-    })
-    .text((d) => countryName(d.id));
-
-  const KM_PER_MILE = 1.609344;
-  // Eurasia crop: Europe → just past eastern Kazakhstan
-  const LOCATOR_BOUNDS = [[18, 12], [100, 68]];
-
-  // Scale bar + locator near the fitted country bounds
-  function renderScaleBar() {
-    svg.select("g.scale-bar").remove();
-    svg.select("g.locator").remove();
-
-    const [[, ], [x1, y1]] = path.bounds(fitFeatures); // bottom-right of fitted geography
-    const maxPx = Math.min(140, Math.max(80, (x1 - 24) * 0.28));
-    const yRef = Math.min(height - 40, Math.max(40, y1 - 36));
-    const xRight = Math.min(width - 24, x1 - 8);
-    const a = projection.invert([xRight - maxPx, yRef]);
-    const b = projection.invert([xRight, yRef]);
-    if (!a || !b) return;
-    const spanKm = d3.geoDistance(a, b) * 6371;
-    if (!(spanKm > 0)) return;
-
-    const useMiles = areaUnit === "sqft";
-    const span = useMiles ? spanKm / KM_PER_MILE : spanKm;
-    const candidates = useMiles
-      ? [25, 50, 100, 150, 200, 300, 500]
-      : [50, 100, 200, 250, 500, 750, 1000];
-
-    let nice = candidates[0];
-    for (const c of candidates) {
-      if ((c / span) * maxPx <= maxPx) nice = c;
-      else break;
+  // Frame follows the geography's aspect, so the map fills the width instead of floating in bands
+  function mapSize(layout) {
+    const pad = MAP_PAD[layout.region ? "region" : "context"];
+    const [px, pt, pb] = pad;
+    const heightFor = (w) => Math.round((w * (1 - 2 * px)) / layout.aspect / (1 - pt - pb));
+    const avail = Math.max(280, Math.round(mapFrame.clientWidth || window.innerWidth - 32));
+    const maxH = window.innerHeight * MAP_MAX_VIEWPORT_H;
+    let width = avail;
+    if (heightFor(width) > maxH) {
+      width = Math.max(280, Math.round((maxH * layout.aspect * (1 - pt - pb)) / (1 - 2 * px)));
     }
-    const barPx = (nice / span) * maxPx;
-    if (!(barPx > 12)) return;
-
-    const sx = Math.max(16, xRight - barPx);
-    const sy = height - 14;
-
-    // Locator only in KZ-context mode
-    const locW = Math.min(168, Math.max(128, width * 0.17));
-    const locH = Math.round(locW * 0.7);
-    const locPad = 2;
-    const locX = 0;
-    const locY = height - locH;
-    if (!isRegion && locY >= 0) {
-      const loc = svg
-        .append("g")
-        .attr("class", "locator")
-        .attr("transform", `translate(${locX.toFixed(1)}, ${locY.toFixed(1)})`)
-        .attr("aria-hidden", "true");
-
-      loc
-        .append("rect")
-        .attr("class", "locator-frame")
-        .attr("width", locW)
-        .attr("height", locH);
-
-      // Zoom a normal Mercator onto the window, then stroke Kazakhstan.
-      // Corners, not a polygon: a ring's spherical winding can mean "the rest of the globe".
-      // clipExtent crops neighbours; antimeridian clipping is already in geoMercator.
-      const [[minLon, minLat], [maxLon, maxLat]] = LOCATOR_BOUNDS;
-      const locProjection = d3.geoMercator().fitExtent(
-        [
-          [locPad, locPad],
-          [locW - locPad, locH - locPad],
-        ],
-        {
-          type: "MultiPoint",
-          coordinates: [
-            [minLon, minLat],
-            [maxLon, minLat],
-            [maxLon, maxLat],
-            [minLon, maxLat],
-          ],
-        }
-      );
-      locProjection.clipExtent([
-        [0, 0],
-        [locW, locH],
-      ]);
-      const locPath = d3.geoPath(locProjection);
-      const land = loc.append("g");
-      const ordered = countries.features.slice().sort(
-        (a, b) => Number(Number(a.id) === 398) - Number(Number(b.id) === 398)
-      );
-      land
-        .selectAll("path")
-        .data(ordered)
-        .join("path")
-        .attr("class", (d) =>
-          Number(d.id) === 398 ? "locator-land locator-land--focus" : "locator-land"
-        )
-        .attr("d", locPath);
-
-      // Black rect = main map extent (KZ + neighbours), not KZ alone
-      const [[x0, y0], [x1, y1]] = locPath.bounds(fitFeatures);
-      const boxPad = 1;
-      land
-        .append("rect")
-        .attr("class", "locator-highlight")
-        .attr("x", x0 - boxPad)
-        .attr("y", y0 - boxPad)
-        .attr("width", x1 - x0 + boxPad * 2)
-        .attr("height", y1 - y0 + boxPad * 2);
-
-      loc
-        .append("rect")
-        .attr("class", "locator-border")
-        .attr("width", locW)
-        .attr("height", locH);
-    }
-
-    // Scale bar only in scientific (context) mode
-    if (isRegion) return;
-
-    const g = svg
-      .append("g")
-      .attr("class", "scale-bar")
-      .attr("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`)
-      .attr("aria-hidden", "true");
-
-    g.append("line")
-      .attr("class", "scale-bar-line")
-      .attr("x1", 0)
-      .attr("x2", barPx)
-      .attr("y1", 0)
-      .attr("y2", 0);
-
-    g.append("line")
-      .attr("class", "scale-bar-tick")
-      .attr("x1", 0)
-      .attr("x2", 0)
-      .attr("y1", -5)
-      .attr("y2", 5);
-
-    g.append("line")
-      .attr("class", "scale-bar-tick")
-      .attr("x1", barPx)
-      .attr("x2", barPx)
-      .attr("y1", -5)
-      .attr("y2", 5);
-
-    g.append("text")
-      .attr("class", "scale-bar-label")
-      .attr("x", barPx / 2)
-      .attr("y", -7)
-      .attr("text-anchor", "middle")
-      .text(t(useMiles ? "scaleMi" : "scaleKm", { n: nice }));
+    return { width, height: heightFor(width), pad };
   }
 
-  renderScaleBar();
+  // Wait for fonts + layout so shell width is final (Mac/Safari often measures early).
+  try {
+    await document.fonts.ready;
+  } catch (_) {
+    /* ignore */
+  }
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-  // Rose size tracks projected country size (not the tall empty SVG frame)
-  const [[gx0, gy0], [gx1, gy1]] = path.bounds(fitFeatures);
-  const geoSize = Math.min(gx1 - gx0, gy1 - gy0);
-  const minRoseR = Math.max(6, geoSize * 0.028);
-  const maxRoseR = Math.max(minRoseR * 1.8, geoSize * 0.072);
-  const maxListings = d3.max(liveCities, (c) => c.n_listings) || 1;
-  const radiusForCity = d3.scaleSqrt().domain([0, maxListings]).range([minRoseR, maxRoseR]);
-  // Match body text on a normal screen; shrink with the country only when the map is smaller
-  const bodySize = parseFloat(getComputedStyle(document.body).fontSize) || 16;
-  const labelSize = Math.min(bodySize, geoSize * 0.03);
-  const labelGap = labelSize * 0.2;
-  countryLabels.selectAll("text").attr("font-size", labelSize);
-  svg.select(".scale-bar-label").attr("font-size", labelSize * 0.85);
-  const citiesLayer = svg.append("g").attr("class", "cities-layer");
+  let drawnSize = null;
+
+  function drawMap() {
+    const layout = mapLayout(mapMode);
+    const { region: isRegion, fit: fitFeatures } = layout;
+    const { width, height, pad: [px, pt, pb] } = mapSize(layout);
+    drawnSize = { width, height };
+
+    tooltip.hide();
+    svg.selectAll("*").remove();
+    // Drawn in screen pixels so text stays body-sized; CSS width:100% only shrinks it
+    svg.attr("viewBox", `0 0 ${width} ${height}`).style("max-width", `${width}px`);
+
+    const padX = Math.max(4, Math.round(width * px));
+    const projection = d3.geoMercator().fitExtent(
+      [
+        [padX, Math.max(6, Math.round(height * pt))],
+        [width - padX, height - Math.max(6, Math.round(height * pb))],
+      ],
+      fitFeatures
+    );
+    // Crop neighbour fringe to the SVG frame (Mercator already cuts the antimeridian)
+    projection.clipExtent([
+      [0, 0],
+      [width, height],
+    ]);
+    const path = d3.geoPath(projection);
+
+    const mapLayer = svg.append("g").attr("class", "map-layer");
+    mapLayer
+      .selectAll("path.country")
+      .data(layout.features)
+      .join("path")
+      .attr("class", (d) => (Number(d.id) === 398 ? "country is-focus" : "country"))
+      .attr("d", path);
+    mapLayer
+      .selectAll("path.water")
+      .data(water.features)
+      .join("path")
+      .attr("class", (d) => `water water--${d.properties.kind || "lake"}`)
+      .attr("d", path);
+    mapLayer.append("path").datum(layout.mesh).attr("class", "country-mesh").attr("d", path);
+
+    // Rose size tracks projected country size
+    const [[gx0, gy0], [gx1, gy1]] = path.bounds(fitFeatures);
+    const geoSize = Math.min(gx1 - gx0, gy1 - gy0);
+    const minRoseR = Math.max(6, geoSize * 0.028);
+    const maxRoseR = Math.max(minRoseR * 1.8, geoSize * 0.072);
+    const radiusForCity = d3.scaleSqrt().domain([0, maxListings]).range([minRoseR, maxRoseR]);
+    // Match body text on a normal screen; shrink with the country only when the map is smaller
+    const bodySize = parseFloat(getComputedStyle(document.body).fontSize) || 16;
+    const labelSize = Math.min(bodySize, geoSize * 0.03);
+    const labelGap = labelSize * 0.2;
+
+    if (!isRegion) {
+      mapLayer
+        .append("g")
+        .attr("class", "country-labels")
+        .attr("aria-hidden", "true")
+        .selectAll("text")
+        .data(COUNTRY_LABELS)
+        .join("text")
+        .attr("class", (d) => (d.focus ? "country-label country-label--focus" : "country-label"))
+        .attr("text-anchor", "middle")
+        .attr("dominant-baseline", "middle")
+        .attr("font-size", labelSize)
+        .attr("x", (d) => projection([d.lon, d.lat])?.[0] ?? -999)
+        .attr("y", (d) => projection([d.lon, d.lat])?.[1] ?? -999)
+        .text((d) => countryName(d.id));
+      drawLocator(svg, countries, fitFeatures, width, height);
+      drawScaleBar(svg, projection, path, fitFeatures, width, height, labelSize);
+    }
+
+    const citiesLayer = svg.append("g").attr("class", "cities-layer");
+    // Turkestan stays in the table, but 294 listings are too thin for a rose on the map
+    for (const marker of KZ_TOP_CITIES.filter((m) => m.id !== "turkestan")) {
+      const city = byId.get(marker.id);
+      const center = city?.center || { lon: marker.lon, lat: marker.lat };
+      const [cx, cy] = projection([center.lon, center.lat]);
+      const live = Boolean(city);
+      // City rose size encodes listing volume; placeholders stay at the floor
+      const radius = live ? radiusForCity(city.n_listings) : minRoseR;
+      const below = marker.id === "karaganda" || marker.id === "oskemen";
+
+      let dx = 0;
+      let dy = 0;
+      const nudge = NUDGE[marker.id];
+      if (nudge) {
+        const len = Math.hypot(nudge.x, nudge.y) || 1;
+        const dist = radius + nudge.extra;
+        dx = (nudge.x / len) * dist;
+        dy = (nudge.y / len) * dist;
+      }
+
+      const g = citiesLayer
+        .append("g")
+        .attr("class", live ? "city city--live" : "city city--placeholder")
+        .attr("data-city-id", marker.id)
+        .attr("transform", `translate(${cx},${cy})`);
+
+      if (Math.hypot(dx, dy) > 4) {
+        const leader = g.append("line").attr("class", "city-leader");
+        const anchor = g.append("circle").attr("class", "city-anchor").attr("r", 2.4);
+        syncLeader(leader, anchor, dx, dy, radius);
+      }
+
+      const rose = g.append("g").attr("transform", `translate(${dx},${dy})`);
+
+      if (live) {
+        const wedges = drawRose(rose, city, radius);
+        const tipHtml = (d) =>
+          `<strong>${cityName(city.id, city.city)}, ${directionLabel(d.direction)}</strong><br>` +
+          `${t("tooltipVsMean", { pct: formatPct(d.pct_vs_city_mean) })}<br>` +
+          `${t("tooltipPrices", {
+            mean: formatMoney(d.mean_price_per_m2),
+            median: formatMoney(d.median_price_per_m2),
+            n: d.n,
+          })}`;
+
+        if (tooltip.canHover) {
+          wedges
+            .on("mousemove", (event, d) => {
+              wedges.classed("is-active", (x) => x.sector === d.sector);
+              tooltip.show(event, tipHtml(d), `${city.id}:${d.sector}`);
+            })
+            .on("mouseleave", () => {
+              wedges.classed("is-active", false);
+              tooltip.hide();
+            });
+        } else {
+          wedges.on("click", (event, d) => {
+            event.stopPropagation();
+            const on = tooltip.toggle(event, tipHtml(d), `${city.id}:${d.sector}`);
+            wedges.classed("is-active", on ? (x) => x.sector === d.sector : false);
+          });
+        }
+      } else {
+        drawRosePlaceholder(rose, radius);
+        const soonHtml = `<strong>${cityName(marker.id, marker.name)}</strong><br>${t("tooltipSoon")}`;
+        g.style("cursor", "default");
+        if (tooltip.canHover) {
+          g.on("mousemove", (event) => tooltip.show(event, soonHtml, marker.id)).on(
+            "mouseleave",
+            () => tooltip.hide()
+          );
+        } else {
+          g.on("click", (event) => {
+            event.stopPropagation();
+            tooltip.toggle(event, soonHtml, marker.id);
+          });
+        }
+      }
+
+      rose
+        .append("text")
+        .attr("class", `city-label city-label--${below ? "below" : "above"}`)
+        .attr("font-size", labelSize)
+        .attr("y", below ? radius + labelGap : -(radius + labelGap))
+        .attr("dy", below ? "0.7em" : "-0.15em")
+        .attr("text-anchor", "middle")
+        .text(cityName(marker.id, city?.city || marker.name));
+    }
+  }
+
   const studyModal = document.querySelector("#study-modal");
   const studyModalMapEl = document.querySelector("#study-modal-map");
   let activeStudyId = null;
@@ -1597,67 +1690,6 @@ async function main() {
     });
   }
 
-  // Turkestan stays in the table, but 294 listings are too thin for a rose on the map
-  const cityMarks = KZ_TOP_CITIES.filter((marker) => marker.id !== "turkestan").map((marker) => {
-    const city = byId.get(marker.id);
-    const center = city?.center || { lon: marker.lon, lat: marker.lat };
-    const [cx, cy] = projection([center.lon, center.lat]);
-    const live = Boolean(city);
-    return {
-      marker,
-      city,
-      cx,
-      cy,
-      live,
-      name: cityName(marker.id, city?.city || marker.name),
-      side: marker.id === "karaganda" || marker.id === "oskemen" ? "below" : "above",
-      // City rose size encodes listing volume; placeholders stay at the floor
-      radius: live ? radiusForCity(city.n_listings) : minRoseR,
-      ox: 0,
-      oy: 0,
-    };
-  });
-
-  for (const item of cityMarks) {
-    item.ox = item.cx;
-    item.oy = item.cy;
-  }
-
-  // Screen y grows downward. x/y is a direction; extra is pixels beyond the rose radius.
-  const NUDGE = {
-    taraz: { x: 0.98, y: -0.19, extra: 8 },
-    semey: { x: -0.64, y: -0.77, extra: -14 },
-    karaganda: { x: 0.87, y: 0.49, extra: -10 },
-  };
-
-  function syncLeader(leader, anchor, dx, dy, radius) {
-    const shift = Math.hypot(dx, dy);
-    if (shift < 4) {
-      leader.attr("display", "none");
-      anchor.attr("display", "none");
-      return;
-    }
-    const ux = dx / shift;
-    const uy = dy / shift;
-    const end = Math.max(3.2, shift - radius);
-    leader
-      .attr("display", null)
-      .attr("x1", ux * 3.2)
-      .attr("y1", uy * 3.2)
-      .attr("x2", ux * end)
-      .attr("y2", uy * end);
-    anchor.attr("display", null);
-  }
-
-  for (const item of cityMarks) {
-    const nudge = NUDGE[item.marker.id];
-    if (!nudge) continue;
-    const len = Math.hypot(nudge.x, nudge.y) || 1;
-    const dist = item.radius + nudge.extra;
-    item.ox = item.cx + (nudge.x / len) * dist;
-    item.oy = item.cy + (nudge.y / len) * dist;
-  }
-
   let tableSort = { key: "rank", dir: "asc" };
 
   function tableRows() {
@@ -1817,25 +1849,11 @@ async function main() {
       });
   }
 
-  function updateMapCityLabels() {
-    citiesLayer.selectAll("g.city").each(function () {
-      const id = this.getAttribute("data-city-id");
-      if (!id) return;
-      d3.select(this).select(".city-label").text(cityName(id));
-    });
-  }
-
-  function updateCountryLabels() {
-    countryLabels.selectAll("text").text((d) => countryName(d.id));
-  }
-
   function renderCopy() {
     renderCompassLegend();
     renderCityListingsLegend();
     renderCityTable();
-    renderScaleBar();
-    updateMapCityLabels();
-    updateCountryLabels();
+    drawMap();
 
     const meta = document.querySelector(".page-footer");
     if (meta) {
@@ -1858,115 +1876,12 @@ async function main() {
         })}</p>` +
         `<p>${t("footerSourceCode", { repo })}</p>`;
     }
-
-    const lede = document.querySelector(".lede");
-    if (lede) lede.textContent = t("lede");
-
-  }
-
-  for (const item of cityMarks) {
-    const { marker, city, cx, cy, ox, oy, live, name, side, radius } = item;
-    const dx = ox - cx;
-    const dy = oy - cy;
-    const shift = Math.hypot(dx, dy);
-    const g = citiesLayer
-      .append("g")
-      .attr("class", live ? "city city--live" : "city city--placeholder")
-      .attr("data-city-id", marker.id)
-      .attr("transform", `translate(${cx},${cy})`);
-
-    if (shift > 4) {
-      const leader = g.append("line").attr("class", "city-leader");
-      const anchor = g.append("circle").attr("class", "city-anchor").attr("r", 2.4);
-      syncLeader(leader, anchor, dx, dy, radius);
-    }
-
-    const rose = g.append("g").attr("transform", `translate(${dx},${dy})`);
-
-    if (live) {
-      const wedges = drawRose(rose, city, radius);
-      const tipHtml = (d) =>
-        `<strong>${cityName(city.id, city.city)}, ${directionLabel(d.direction)}</strong><br>` +
-        `${t("tooltipVsMean", { pct: formatPct(d.pct_vs_city_mean) })}<br>` +
-        `${t("tooltipPrices", {
-          mean: formatMoney(d.mean_price_per_m2),
-          median: formatMoney(d.median_price_per_m2),
-          n: d.n,
-        })}`;
-
-      if (tooltip.canHover) {
-        wedges
-          .on("mousemove", (event, d) => {
-            wedges.classed("is-active", (x) => x.sector === d.sector);
-            tooltip.show(event, tipHtml(d), `${city.id}:${d.sector}`);
-          })
-          .on("mouseleave", () => {
-            wedges.classed("is-active", false);
-            tooltip.hide();
-          });
-      } else {
-        wedges.on("click", (event, d) => {
-          event.stopPropagation();
-          const on = tooltip.toggle(event, tipHtml(d), `${city.id}:${d.sector}`);
-          wedges.classed("is-active", on ? (x) => x.sector === d.sector : false);
-        });
-      }
-    } else {
-      drawRosePlaceholder(rose, radius);
-      g.style("cursor", "default");
-      if (tooltip.canHover) {
-        g.on("mousemove", (event) => {
-          tooltip.show(
-            event,
-            `<strong>${cityName(marker.id, marker.name)}</strong><br>${t("tooltipSoon")}`,
-            marker.id
-          );
-        }).on("mouseleave", () => tooltip.hide());
-      } else {
-        g.on("click", (event) => {
-          event.stopPropagation();
-          tooltip.toggle(
-            event,
-            `<strong>${cityName(marker.id, marker.name)}</strong><br>${t("tooltipSoon")}`,
-            marker.id
-          );
-        });
-      }
-    }
-
-    const label = rose
-      .append("text")
-      .attr("class", `city-label city-label--${side}`)
-      .attr("font-size", labelSize)
-      .text(name);
-    if (side === "left") {
-      label
-        .attr("x", -(radius + labelGap))
-        .attr("y", 0)
-        .attr("dy", "0.35em")
-        .attr("text-anchor", "end");
-    } else if (side === "below") {
-      label
-        .attr("y", radius + labelGap)
-        .attr("dy", "0.7em")
-        .attr("text-anchor", "middle");
-    } else {
-      label
-        .attr("y", -(radius + labelGap))
-        .attr("dy", "-0.15em")
-        .attr("text-anchor", "middle");
-    }
   }
 
   function bindSegmented(selector, onPick) {
     document.querySelectorAll(selector).forEach((btn) => {
       btn.addEventListener("click", () => {
-        const group = btn.closest(".segmented");
-        group.querySelectorAll("button").forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-pressed", on ? "true" : "false");
-        });
+        syncSegmented(selector, (b) => b === btn);
         onPick(btn);
         renderCopy();
       });
@@ -1996,11 +1911,8 @@ async function main() {
     if (activeStudyId) openStudyModal(activeStudyId);
   });
   bindSegmented('.segmented[data-i18n-aria="ariaMapMode"] button', (btn) => {
-    const next = btn.dataset.map === "region" ? "region" : "context";
-    if (next === mapMode) return;
-    mapMode = next;
+    mapMode = btn.dataset.map === "context" ? "context" : "region";
     localStorage.setItem("viz-map-mode", mapMode);
-    location.reload();
   });
 
   document.querySelectorAll("[data-export]").forEach((btn) => {
@@ -2016,6 +1928,27 @@ async function main() {
   });
 
   renderCopy();
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      const next = mapSize(mapLayout(mapMode));
+      if (
+        Math.abs(next.width - drawnSize.width) > 2 ||
+        Math.abs(next.height - drawnSize.height) > 2
+      ) {
+        drawMap();
+      }
+    }, 150);
+  });
+
+  loadJSON("./data/study_areas.json")
+    .then((data) => {
+      studyAreas = data;
+      renderCityTable();
+    })
+    .catch((err) => console.warn("Study areas unavailable", err));
 }
 
 main().catch((err) => {

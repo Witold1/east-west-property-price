@@ -73,8 +73,8 @@ Then open [http://localhost:8000/viz/](http://localhost:8000/viz/).
 │   ├── app.js
 │   ├── styles.css
 │   ├── i18n.json               # en / ru / kk
-│   └── data/                   # Bundled sectors, boundaries, water
-├── preview.jpg
+│   └── data/                   # Bundled sectors, study areas, countries, water
+├── preview.jpeg
 ├── requirements.txt
 └── README.md
 ```
