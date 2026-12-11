@@ -4,9 +4,9 @@
     "htmlLang": "en",
     "docTitle": "Cheaper side of town? — Kazakhstan",
     "title": "Cheaper side of town?",
-    "lede": "There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at a real-estate “wind rose” for the largest cities of Kazakhstan, a country in Central Asia.",
-    "ledeLoading": "There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at a real-estate “wind rose” for the largest cities of Kazakhstan, a country in Central Asia.",
-    "ledeLive": "There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at a real-estate “wind rose” for the largest cities of Kazakhstan, a country in Central Asia.",
+    "lede": "There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at real-estate “wind roses” for the largest cities of Kazakhstan, a country in Central Asia.",
+    "ledeLoading": "There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at real-estate “wind roses” for the largest cities of Kazakhstan, a country in Central Asia.",
+    "ledeLive": "There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at real-estate “wind roses” for the largest cities of Kazakhstan, a country in Central Asia.",
     "ledeNone": "none yet",
     "ariaCurrency": "Currency",
     "ariaArea": "Area unit",
@@ -53,6 +53,7 @@
     "areaSqft": "sqft",
     "tooltipVsMean": "{pct} vs city mean",
     "tooltipSoon": "Price rose coming soon",
+    "saveImage": "Save image:",
     "countries": {
       "kz": "Kazakhstan",
       "ru": "Russia",
@@ -134,6 +135,7 @@
     "areaSqft": "кв. фут",
     "tooltipVsMean": "{pct} к среднему по городу",
     "tooltipSoon": "Ценовая роза скоро появится",
+    "saveImage": "Сохранить изображение:",
     "countries": {
       "kz": "Казахстан",
       "ru": "Россия",
@@ -215,6 +217,7 @@
     "areaSqft": "кв. фут",
     "tooltipVsMean": "{pct} қала орташасымен салыстырғанда",
     "tooltipSoon": "Баға раушаны жақында пайда болады",
+    "saveImage": "Суретті сақтау:",
     "countries": {
       "kz": "Қазақстан",
       "ru": "Ресей",

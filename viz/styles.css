@@ -140,8 +140,8 @@ h1 {
   letter-spacing: -0.02em;
 }
 
-.lede {
-  margin: 0 0 0.85rem;
+.page-header .lede {
+  margin: 0.85rem 0 0;
   text-align: left;
 }
 
@@ -158,6 +158,22 @@ h1 {
   overflow: hidden;
 }
 
+.map-export {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 0.45rem 0 0;
+}
+
+.map-export-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
 #map {
   width: 100%;
   height: auto;
@@ -170,6 +186,14 @@ h1 {
   .map-frame {
     width: calc(100% + 5vw);
     margin-left: -2.5vw;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #map {
+    width: 150%;
+    max-width: none;
   }
 }
 

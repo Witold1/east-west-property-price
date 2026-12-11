@@ -31,12 +31,12 @@
 
     <header class="page-header">
       <h1 data-i18n="title">Cheaper side of town?</h1>
-    </header>
-
-    <main class="stage">
       <p class="lede" data-i18n="lede">
         There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at a real-estate “wind rose” for the largest cities of Kazakhstan, a country in Central Asia.
       </p>
+    </header>
+
+    <main class="stage">
       <div class="legend">
         <div class="legend-block legend-block--price">
           <h2 data-i18n="legendPrice">Price per m² vs city average</h2>
@@ -103,6 +103,16 @@
       <div class="map-frame">
         <svg id="map" role="img" data-i18n-aria="ariaMap" aria-label="Map of Kazakhstan with city price roses"></svg>
       </div>
+      <div class="map-export">
+        <svg class="map-export-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 2v8.2M5.2 7.5 8 10.3l2.8-2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        <span data-i18n="saveImage">Save image:</span>
+        <button type="button" class="unit-cycle" data-export="svg">SVG</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="unit-cycle" data-export="png">PNG</button>
+      </div>
 
       <section class="city-table-wrap" data-i18n-aria="ariaTable" aria-label="City summary">
         <table class="city-table">
@@ -126,8 +136,8 @@
     <div class="controls controls--bottom">
       <div class="unit-toggles">
         <div class="segmented" role="group" data-i18n-aria="ariaMapMode" aria-label="Map extent">
-          <button type="button" data-map="context" aria-pressed="true" class="is-active" data-i18n="mapModeContext">scientific</button>
-          <button type="button" data-map="region" aria-pressed="false" data-i18n="mapModeRegion">simplified</button>
+          <button type="button" data-map="region" aria-pressed="true" class="is-active" data-i18n="mapModeRegion">simplified</button>
+          <button type="button" data-map="context" aria-pressed="false" data-i18n="mapModeContext">scientific</button>
         </div>
       </div>
     </div>

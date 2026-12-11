@@ -54,7 +54,7 @@ let currency = "USD";
 let areaUnit = "m2"; // "m2" | "sqft"
 let lang = "en"; // "en" | "ru" | "kk"
 /** "context" = KZ + fringe + locator; "region" = Central Asia only */
-let mapMode = "context";
+let mapMode = "region";
 let i18nCatalog = null;
 
 function t(key, vars = {}) {
@@ -289,18 +289,520 @@ function drawRosePlaceholder(g, radius, nSectors = 16) {
   g.append("circle").attr("class", "placeholder-ring").attr("r", radius);
 }
 
+/** Fixed export page width — map/header/legend/footer share one figure */
+const EXPORT_WIDTH = 2400;
+const EXPORT_PAD = 72;
+const EXPORT_CONTENT_W = EXPORT_WIDTH - EXPORT_PAD * 2;
+const EXPORT_MAP_H = Math.round(EXPORT_CONTENT_W * 0.74);
+const EXPORT_NS = "http://www.w3.org/2000/svg";
+
+const MAP_EXPORT_CSS = `
+  .country { fill: #b9b5ab; stroke: none; stroke-linejoin: round; }
+  .country.is-focus { fill: #ddd9d0; }
+  .country-mesh { fill: none; stroke: #ffffff; stroke-width: 0.9pt; stroke-linejoin: round; stroke-linecap: round; }
+  .water, .water--sea, .water--lagoon { fill: #ebffff; stroke: #ebffff; stroke-width: 0.5; stroke-linejoin: round; }
+  .city-leader { stroke: #171a1c; stroke-width: 1; fill: none; stroke-linejoin: miter; stroke-linecap: butt; }
+  .city-anchor { fill: #171a1c; stroke: #ffffff; stroke-width: 1.25; }
+  .city-label, .scale-bar-label { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; stroke: none; }
+  .country-label, .country-label--focus { font-family: Manrope, system-ui, sans-serif; font-style: italic; font-weight: 500; fill: #171a1c; stroke: none; }
+  .rose-ring { fill: none; stroke: #000; stroke-width: 1.15; stroke-dasharray: 3.5 6; }
+  .placeholder-wedge { fill: rgba(201, 206, 212, 0.35); stroke: rgba(28, 33, 36, 0.12); stroke-width: 0.5; }
+  .placeholder-ring { fill: none; stroke: #000; stroke-width: 1.1; stroke-dasharray: 3.5 6; }
+  .rose-wedge { stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: round; }
+  .scale-bar-line, .scale-bar-tick { stroke: #171a1c; stroke-width: 1.5; stroke-linecap: square; }
+  .locator-frame { fill: #ffffff; stroke: none; }
+  .locator-border { fill: none; stroke: #171a1c; stroke-width: 1; }
+  .locator-land { fill: #b9b5ab; stroke: none; }
+  .locator-land--focus { fill: #ddd9d0; }
+  .locator-highlight { fill: none; stroke: #171a1c; stroke-width: 1; }
+  .export-title { font-family: Fraunces, Georgia, serif; font-weight: 550; fill: #171a1c; }
+  .export-body { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; }
+  .export-muted { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; }
+  .legend-petal { fill: none; stroke: rgba(28, 33, 36, 0.7); stroke-width: 1.15; stroke-dasharray: 3 2.5; }
+  .legend-petal-caption, .legend-dir-label, .legend-nested-label { font-family: Manrope, system-ui, sans-serif; font-weight: 500; fill: #171a1c; }
+  .legend-dir-wedge { fill: none; stroke: rgba(28, 33, 36, 0.7); stroke-width: 1.15; stroke-dasharray: 3 2.5; }
+  .legend-ring { fill: none; stroke: rgba(28, 33, 36, 0.55); stroke-width: 1; }
+`;
+
+const LEGEND_BAR_COLORS = [
+  "#8b2e1e",
+  "#a75039",
+  "#bd7b67",
+  "#8f8b84",
+  "#5d8f9a",
+  "#356875",
+  "#14424e",
+];
+
+let embeddedExportFontsCss = null;
+
+function bufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+async function loadEmbeddedExportFontsCss() {
+  if (embeddedExportFontsCss != null) return embeddedExportFontsCss;
+  try {
+    const cssUrl =
+      "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550&family=Manrope:ital,wght@0,500;1,500&display=swap";
+    let cssText = await fetch(cssUrl).then((r) => {
+      if (!r.ok) throw new Error(`font css ${r.status}`);
+      return r.text();
+    });
+    const urls = [...cssText.matchAll(/url\(([^)]+)\)/g)].map((m) =>
+      m[1].replace(/['"]/g, "")
+    );
+    for (const url of [...new Set(urls)]) {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const mime =
+        (url.includes(".woff2") && "font/woff2") ||
+        (url.includes(".woff") && "font/woff") ||
+        res.headers.get("content-type") ||
+        "font/woff2";
+      const dataUrl = `data:${mime};base64,${bufferToBase64(await res.arrayBuffer())}`;
+      cssText = cssText.split(url).join(dataUrl);
+    }
+    embeddedExportFontsCss = cssText;
+  } catch (err) {
+    console.warn("Could not embed fonts for export", err);
+    embeddedExportFontsCss = "";
+  }
+  return embeddedExportFontsCss;
+}
+
+function svgEl(name, attrs = {}) {
+  const el = document.createElementNS(EXPORT_NS, name);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v != null) el.setAttribute(k, String(v));
+  }
+  return el;
+}
+
+function measureTextWidth(text, font) {
+  const canvas = measureTextWidth._c || (measureTextWidth._c = document.createElement("canvas"));
+  const ctx = canvas.getContext("2d");
+  ctx.font = font;
+  return ctx.measureText(text).width;
+}
+
+function wrapTextLines(text, maxWidth, font) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let line = words[0];
+  for (let i = 1; i < words.length; i += 1) {
+    const next = `${line} ${words[i]}`;
+    if (measureTextWidth(next, font) <= maxWidth) line = next;
+    else {
+      lines.push(line);
+      line = words[i];
+    }
+  }
+  lines.push(line);
+  return lines;
+}
+
+function appendTextBlock(parent, lines, x, y, lineHeight, className, fontSize, anchor = "start") {
+  let cursor = y;
+  lines.forEach((line, i) => {
+    const text = svgEl("text", {
+      class: className,
+      x,
+      y: cursor,
+      "font-size": fontSize,
+      "text-anchor": anchor,
+    });
+    text.textContent = line;
+    parent.appendChild(text);
+    if (i < lines.length - 1) cursor += lineHeight;
+  });
+  // Last baseline — callers add their own gap after this
+  return cursor;
+}
+
+function cloneLegendSvg(id, x, y, w = 120, h = 78) {
+  const source = document.querySelector(id);
+  if (!source) return null;
+  const nested = svgEl("svg", {
+    x,
+    y,
+    width: w,
+    height: h,
+    viewBox: source.getAttribute("viewBox") || `0 0 ${w} ${h}`,
+    overflow: "visible",
+  });
+  nested.innerHTML = source.innerHTML;
+  return nested;
+}
+
+function buildExportLegend(parent, x, y, width) {
+  const titleSize = 28;
+  const noteSize = 22;
+  const blockGap = 36;
+  const svgH = 96;
+  let cursorX = x;
+  const top = y;
+
+  // Price block
+  const priceTitle =
+    document.querySelector(".legend-block--price h2")?.textContent?.trim() || t("legendPrice");
+  const cheap =
+    document.querySelector(".legend-end--cheap")?.textContent?.trim() || t("legendCheaper");
+  const costly =
+    document.querySelector(".legend-end--costly")?.textContent?.trim() || t("legendCostlier");
+  const priceW = 420;
+  appendTextBlock(parent, [priceTitle], cursorX, top + 24, 32, "export-body", titleSize);
+  const ends = svgEl("text", {
+    class: "export-body",
+    x: cursorX,
+    y: top + 56,
+    "font-size": noteSize,
+  });
+  ends.textContent = `${cheap}    ${costly}`;
+  parent.appendChild(ends);
+
+  const ticks = [
+    { label: "−10%", at: 1 / 7 },
+    { label: "−5%", at: 2 / 7 },
+    { label: "±2%", at: 0.5 },
+    { label: "+5%", at: 5 / 7 },
+    { label: "+10%", at: 6 / 7 },
+  ];
+  const tickY = top + 86;
+  ticks.forEach(({ label, at }) => {
+    const tick = svgEl("text", {
+      class: "export-body",
+      x: cursorX + at * priceW,
+      y: tickY,
+      "font-size": 18,
+      "text-anchor": "middle",
+    });
+    tick.textContent = label;
+    parent.appendChild(tick);
+  });
+
+  const barY = top + 98;
+  const barH = 28;
+  const cellW = priceW / LEGEND_BAR_COLORS.length;
+  LEGEND_BAR_COLORS.forEach((color, i) => {
+    parent.appendChild(
+      svgEl("rect", {
+        x: cursorX + i * cellW,
+        y: barY,
+        width: cellW,
+        height: barH,
+        fill: color,
+      })
+    );
+  });
+
+  cursorX += priceW + blockGap;
+  // Height to the last legend note baseline, without extra empty band under the columns
+  const legendH = Math.max(barY + barH - top, 36 + svgH + 22) + 4;
+
+  const sizeBlocks = [
+    {
+      title: document.querySelector(".legend-size-item--compass strong")?.textContent?.trim(),
+      note: document.querySelector(".legend-size-item--compass .legend-size-note")?.textContent?.trim(),
+      svg: "#legend-compass",
+    },
+    {
+      title: document.querySelector(".legend-size-item--nested strong")?.textContent?.trim(),
+      note: document.querySelector(".legend-size-item--nested .legend-size-note")?.textContent?.trim(),
+      svg: "#legend-city-listings",
+    },
+    {
+      title: document.querySelector(".legend-size-item--petals strong")?.textContent?.trim(),
+      note: document.querySelector(".legend-size-item--petals .legend-size-note")?.textContent?.trim(),
+      svg: ".legend-petal-svg",
+    },
+  ];
+
+  for (const block of sizeBlocks) {
+    // Column rules — a touch stronger than on-screen so they survive the large export
+    const ruleX = cursorX - blockGap / 2;
+    parent.appendChild(
+      svgEl("line", {
+        x1: ruleX,
+        y1: top + 2,
+        x2: ruleX,
+        y2: top + legendH - 2,
+        stroke: "#c5c4bf",
+        "stroke-width": 2,
+        "stroke-linecap": "square",
+      })
+    );
+
+    appendTextBlock(
+      parent,
+      [block.title || ""],
+      cursorX,
+      top + 24,
+      30,
+      "export-body",
+      titleSize
+    );
+    const cloned = cloneLegendSvg(block.svg, cursorX, top + 36, 150, svgH);
+    if (cloned) parent.appendChild(cloned);
+    appendTextBlock(
+      parent,
+      [block.note || ""],
+      cursorX,
+      top + 36 + svgH + 22,
+      26,
+      "export-body",
+      noteSize
+    );
+    cursorX += 170 + blockGap;
+  }
+
+  return legendH;
+}
+
+function unionBBox(boxes) {
+  const valid = boxes.filter((b) => b && Number.isFinite(b.width) && b.width > 0);
+  if (!valid.length) return null;
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const b of valid) {
+    x0 = Math.min(x0, b.x);
+    y0 = Math.min(y0, b.y);
+    x1 = Math.max(x1, b.x + b.width);
+    y1 = Math.max(y1, b.y + b.height);
+  }
+  return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+}
+
+function prepareMapClone(source) {
+  const clone = source.cloneNode(true);
+  clone.removeAttribute("role");
+  clone.removeAttribute("aria-label");
+  clone.removeAttribute("width");
+  clone.removeAttribute("height");
+  clone.removeAttribute("id");
+  clone.querySelectorAll(".is-active").forEach((el) => el.classList.remove("is-active"));
+
+  // Crop to drawn geography + roses, not the tall empty SVG frame
+  let box = null;
+  try {
+    box = unionBBox([
+      source.querySelector(".map-layer")?.getBBox(),
+      source.querySelector(".cities-layer")?.getBBox(),
+      source.querySelector(".scale-bar")?.getBBox(),
+      source.querySelector(".locator")?.getBBox(),
+    ]);
+  } catch {
+    box = null;
+  }
+
+  const fullW = source.viewBox?.baseVal?.width || source.clientWidth || EXPORT_CONTENT_W;
+  const fullH = source.viewBox?.baseVal?.height || source.clientHeight || EXPORT_MAP_H;
+  const padX = 12;
+  const padY = 4;
+  const viewX = box ? box.x - padX : 0;
+  const viewY = box ? box.y - padY : 0;
+  const viewW = box ? box.width + padX * 2 : fullW;
+  const viewH = box ? box.height + padY * 2 : fullH;
+  const exportH = Math.round(EXPORT_CONTENT_W * (viewH / viewW));
+
+  clone.setAttribute("viewBox", `${viewX} ${viewY} ${viewW} ${viewH}`);
+  clone.setAttribute("width", String(EXPORT_CONTENT_W));
+  clone.setAttribute("height", String(exportH));
+  clone.setAttribute("x", String(EXPORT_PAD));
+  return { node: clone, height: exportH };
+}
+
+async function buildExportSvg() {
+  const source = document.querySelector("#map");
+  if (!source) return null;
+  await document.fonts.ready;
+  const fontCss = await loadEmbeddedExportFontsCss();
+
+  const title =
+    document.querySelector(".page-header h1")?.textContent?.trim() || t("title");
+  const lede =
+    document.querySelector(".page-header .lede")?.textContent?.replace(/\s+/g, " ").trim() ||
+    t("lede");
+  const footerLines = [
+    ...document.querySelectorAll(".page-footer p"),
+  ].map((p) => p.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+
+  const root = svgEl("svg", {
+    xmlns: EXPORT_NS,
+    width: EXPORT_WIDTH,
+    height: 1000,
+    viewBox: `0 0 ${EXPORT_WIDTH} 1000`,
+  });
+
+  const style = svgEl("style");
+  style.textContent = `${fontCss}\n${MAP_EXPORT_CSS}`;
+  root.appendChild(style);
+  root.appendChild(svgEl("rect", { width: "100%", height: "100%", fill: "#ffffff" }));
+
+  let y = EXPORT_PAD + 8;
+  const titleSize = 72;
+  const titleLines = wrapTextLines(
+    title,
+    EXPORT_CONTENT_W,
+    `550 ${titleSize}px Fraunces, Georgia, serif`
+  );
+  y = appendTextBlock(
+    root,
+    titleLines,
+    EXPORT_WIDTH / 2,
+    y + titleSize * 0.85,
+    titleSize * 1.05,
+    "export-title",
+    titleSize,
+    "middle"
+  );
+
+  const ledeSize = 28;
+  const ledeLines = wrapTextLines(
+    lede,
+    EXPORT_CONTENT_W,
+    `500 ${ledeSize}px Manrope, system-ui, sans-serif`
+  );
+  y = appendTextBlock(
+    root,
+    ledeLines,
+    EXPORT_PAD,
+    y + ledeSize + 28,
+    ledeSize * 1.4,
+    "export-body",
+    ledeSize
+  );
+  y += 48;
+
+  const legendH = buildExportLegend(root, EXPORT_PAD, y, EXPORT_CONTENT_W);
+  // Simplified sits tight; scientific is in between tight and a full gap
+  y += mapMode === "region" ? legendH - 90 : legendH - 30;
+
+  const mapExport = prepareMapClone(source);
+  mapExport.node.setAttribute("y", String(y));
+  root.appendChild(mapExport.node);
+  y += mapExport.height + 36;
+
+  const footerSize = 24;
+  const footerFont = `500 ${footerSize}px Manrope, system-ui, sans-serif`;
+  for (const para of footerLines) {
+    const lines = wrapTextLines(para, EXPORT_CONTENT_W, footerFont);
+    y = appendTextBlock(
+      root,
+      lines,
+      EXPORT_PAD,
+      y + footerSize,
+      footerSize * 1.4,
+      "export-body",
+      footerSize
+    );
+    y += 18;
+  }
+
+  y += EXPORT_PAD - 18;
+  root.setAttribute("height", String(Math.ceil(y)));
+  root.setAttribute("viewBox", `0 0 ${EXPORT_WIDTH} ${Math.ceil(y)}`);
+  return root;
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+async function exportMapSvg() {
+  const clone = await buildExportSvg();
+  if (!clone) return;
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    new XMLSerializer().serializeToString(clone);
+  downloadBlob(new Blob([xml], { type: "image/svg+xml;charset=utf-8" }), "cheaper-side-of-town.svg");
+}
+
+async function exportMapPng() {
+  const clone = await buildExportSvg();
+  if (!clone) return;
+  const height = Math.ceil(Number(clone.getAttribute("height")) || EXPORT_MAP_H);
+  const xml = new XMLSerializer().serializeToString(clone);
+  const svgUrl = URL.createObjectURL(
+    new Blob([xml], { type: "image/svg+xml;charset=utf-8" })
+  );
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = EXPORT_WIDTH;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, EXPORT_WIDTH, height);
+    ctx.drawImage(img, 0, 0, EXPORT_WIDTH, height);
+    URL.revokeObjectURL(svgUrl);
+    canvas.toBlob((blob) => {
+      if (blob) downloadBlob(blob, "cheaper-side-of-town.png");
+    }, "image/png");
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(svgUrl);
+    console.error("PNG export failed");
+  };
+  img.src = svgUrl;
+}
+
 function setupTooltip(stage) {
   const tip = d3.select(stage).append("div").attr("class", "tooltip");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let activeKey = null;
+
+  function place(event, html) {
+    const rect = stage.getBoundingClientRect();
+    tip
+      .html(html)
+      .classed("is-on", true)
+      .style("left", `${event.clientX - rect.left}px`)
+      .style("top", `${event.clientY - rect.top}px`);
+  }
+
+  stage.addEventListener("pointerdown", (event) => {
+    if (!tip.classed("is-on")) return;
+    if (event.target.closest?.(".rose-wedge, .city--placeholder")) return;
+    activeKey = null;
+    tip.classed("is-on", false);
+  });
+
   return {
-    show(event, html) {
-      const rect = stage.getBoundingClientRect();
-      tip
-        .html(html)
-        .classed("is-on", true)
-        .style("left", `${event.clientX - rect.left}px`)
-        .style("top", `${event.clientY - rect.top}px`);
+    canHover,
+    show(event, html, key = null) {
+      activeKey = key;
+      place(event, html);
+    },
+    toggle(event, html, key) {
+      if (activeKey === key && tip.classed("is-on")) {
+        activeKey = null;
+        tip.classed("is-on", false);
+        return false;
+      }
+      activeKey = key;
+      place(event, html);
+      return true;
     },
     hide() {
+      activeKey = null;
       tip.classed("is-on", false);
     },
   };
@@ -585,14 +1087,24 @@ async function main() {
   const mapFrame = document.querySelector(".map-frame") || stage;
   const tooltip = setupTooltip(mapFrame);
 
-  const width = Math.max(280, mapFrame.clientWidth || stage.clientWidth || 320);
-  // Height follows map aspect (KZ is wide): a bit taller so the south edge breathes
-  const height = Math.min(
-    Math.max(Math.round(width * 0.74), 280),
-    Math.round(window.innerHeight * 0.66),
-    800
-  );
+  const frameW = Math.max(280, mapFrame.clientWidth || stage.clientWidth || 320);
+  // On narrow screens the map is 150% wide and pans sideways past the edges
+  const narrowMap = window.matchMedia("(max-width: 1242px)").matches;
+  const width = narrowMap ? Math.round(frameW * 1.5) : frameW;
+  // Keep the same aspect as width so the taller map grows with the 150% scale
+  const height = narrowMap
+    ? Math.max(Math.round(width * 0.74), 280)
+    : Math.min(
+        Math.max(Math.round(width * 0.74), 280),
+        Math.round(window.innerHeight * 0.66),
+        800
+      );
   svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
+  if (narrowMap) {
+    requestAnimationFrame(() => {
+      mapFrame.scrollLeft = Math.max(0, (mapFrame.scrollWidth - mapFrame.clientWidth) / 2);
+    });
+  }
 
   const projection = d3.geoMercator();
   const path = d3.geoPath(projection);
@@ -768,6 +1280,9 @@ async function main() {
         .attr("width", locW)
         .attr("height", locH);
     }
+
+    // Scale bar only in scientific (context) mode
+    if (isRegion) return;
 
     const g = svg
       .append("g")
@@ -996,7 +1511,8 @@ async function main() {
     });
   }
 
-  const cityMarks = KZ_TOP_CITIES.map((marker) => {
+  // Turkestan stays in the table, but 294 listings are too thin for a rose on the map
+  const cityMarks = KZ_TOP_CITIES.filter((marker) => marker.id !== "turkestan").map((marker) => {
     const city = byId.get(marker.id);
     const center = city?.center || { lon: marker.lon, lat: marker.lat };
     const [cx, cy] = projection([center.lon, center.lat]);
@@ -1023,11 +1539,9 @@ async function main() {
 
   // Screen y grows downward. x/y is a direction; extra is pixels beyond the rose radius.
   const NUDGE = {
-    turkestan: { x: -1, y: -0.01, extra: 15 },
     taraz: { x: 0.98, y: -0.19, extra: 8 },
     semey: { x: -0.64, y: -0.77, extra: -14 },
     karaganda: { x: 0.87, y: 0.49, extra: -10 },
-    kyzylorda: { x: 0, y: -1, extra: -10 },
   };
 
   function syncLeader(leader, anchor, dx, dy, radius) {
@@ -1275,40 +1789,73 @@ async function main() {
 
     if (live) {
       const wedges = drawRose(rose, city, radius);
-  wedges
-    .on("mousemove", (event, d) => {
-      wedges.classed("is-active", (x) => x.sector === d.sector);
-      tooltip.show(
-        event,
-            `<strong>${cityName(city.id, city.city)}, ${directionLabel(d.direction)}</strong><br>` +
-              `${t("tooltipVsMean", { pct: formatPct(d.pct_vs_city_mean) })}<br>` +
-              `${formatMoney(d.mean_price_per_m2)}, n=${d.n}`
-      );
-    })
-    .on("mouseleave", () => {
-      wedges.classed("is-active", false);
-      tooltip.hide();
-    });
+      const tipHtml = (d) =>
+        `<strong>${cityName(city.id, city.city)}, ${directionLabel(d.direction)}</strong><br>` +
+        `${t("tooltipVsMean", { pct: formatPct(d.pct_vs_city_mean) })}<br>` +
+        `${formatMoney(d.mean_price_per_m2)}, n=${d.n}`;
+
+      if (tooltip.canHover) {
+        wedges
+          .on("mousemove", (event, d) => {
+            wedges.classed("is-active", (x) => x.sector === d.sector);
+            tooltip.show(event, tipHtml(d), `${city.id}:${d.sector}`);
+          })
+          .on("mouseleave", () => {
+            wedges.classed("is-active", false);
+            tooltip.hide();
+          });
+      } else {
+        wedges.on("click", (event, d) => {
+          event.stopPropagation();
+          const on = tooltip.toggle(event, tipHtml(d), `${city.id}:${d.sector}`);
+          wedges.classed("is-active", on ? (x) => x.sector === d.sector : false);
+        });
+      }
     } else {
       drawRosePlaceholder(rose, radius);
-      g.style("cursor", "default")
-        .on("mousemove", (event) => {
+      g.style("cursor", "default");
+      if (tooltip.canHover) {
+        g.on("mousemove", (event) => {
           tooltip.show(
             event,
-            `<strong>${cityName(marker.id, marker.name)}</strong><br>${t("tooltipSoon")}`
+            `<strong>${cityName(marker.id, marker.name)}</strong><br>${t("tooltipSoon")}`,
+            marker.id
           );
-        })
-        .on("mouseleave", () => tooltip.hide());
+        }).on("mouseleave", () => tooltip.hide());
+      } else {
+        g.on("click", (event) => {
+          event.stopPropagation();
+          tooltip.toggle(
+            event,
+            `<strong>${cityName(marker.id, marker.name)}</strong><br>${t("tooltipSoon")}`,
+            marker.id
+          );
+        });
+      }
     }
 
-    rose
+    const label = rose
       .append("text")
       .attr("class", `city-label city-label--${side}`)
       .attr("font-size", labelSize)
-      .attr("y", side === "below" ? radius + labelGap : -(radius + labelGap))
-      .attr("dy", side === "below" ? "0.7em" : "-0.15em")
-      .attr("text-anchor", "middle")
       .text(name);
+    if (side === "left") {
+      label
+        .attr("x", -(radius + labelGap))
+        .attr("y", 0)
+        .attr("dy", "0.35em")
+        .attr("text-anchor", "end");
+    } else if (side === "below") {
+      label
+        .attr("y", radius + labelGap)
+        .attr("dy", "0.7em")
+        .attr("text-anchor", "middle");
+    } else {
+      label
+        .attr("y", -(radius + labelGap))
+        .attr("dy", "-0.15em")
+        .attr("text-anchor", "middle");
+    }
   }
 
   function bindSegmented(selector, onPick) {
@@ -1354,6 +1901,18 @@ async function main() {
     mapMode = next;
     localStorage.setItem("viz-map-mode", mapMode);
     location.reload();
+  });
+
+  document.querySelectorAll("[data-export]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const run = btn.dataset.export === "png" ? exportMapPng : exportMapSvg;
+      btn.disabled = true;
+      Promise.resolve(run())
+        .catch((err) => console.error(err))
+        .finally(() => {
+          btn.disabled = false;
+        });
+    });
   });
 
   renderCopy();

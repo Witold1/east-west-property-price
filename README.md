@@ -33,6 +33,8 @@ python -m http.server 8000
 
 Then open [http://localhost:8000/viz/](http://localhost:8000/viz/).
 
+Live site (GitHub Pages): [https://witold1.github.io/east-west-property-price/](https://witold1.github.io/east-west-property-price/).
+
 ## Layout
 
 | Path | Role |
