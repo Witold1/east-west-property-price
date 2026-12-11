@@ -1,0 +1,3047 @@
+{
+  "study_area": "city_polygon",
+  "radius_km": null,
+  "n_sectors": 16,
+  "cities": [
+    {
+      "id": "almaty",
+      "city": "Almaty",
+      "center": {
+        "lat": 43.2389,
+        "lon": 76.8897
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": 2465058,
+      "n_sectors": 16,
+      "n_listings": 18492,
+      "city_mean_price_per_m2": 818582.0654955488,
+      "city_median_price_per_m2": 770150.315399506,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 1073994.4507305927,
+        "west_mean": 689619.9828428491,
+        "east_pct_vs_city": 31.201805658962712,
+        "west_pct_vs_city": -15.754325447458871,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 420,
+          "mean_price_per_m2": 653132.6515356841,
+          "median_price_per_m2": 639612.6073380171,
+          "pct_vs_city_mean": -20.211707650802946,
+          "pct_vs_city_median": -16.94964027818051
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 1096,
+          "mean_price_per_m2": 724305.4382961842,
+          "median_price_per_m2": 688679.2452830189,
+          "pct_vs_city_mean": -11.517064833602475,
+          "pct_vs_city_median": -10.578593358651677
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 2283,
+          "mean_price_per_m2": 758733.4252976695,
+          "median_price_per_m2": 735294.1176470588,
+          "pct_vs_city_mean": -7.311257199563547,
+          "pct_vs_city_median": -4.52589540710192
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 1456,
+          "mean_price_per_m2": 914286.1877414396,
+          "median_price_per_m2": 875000.0,
+          "pct_vs_city_mean": 11.691451142159327,
+          "pct_vs_city_median": 13.614184465548718
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 665,
+          "mean_price_per_m2": 1110231.2140341012,
+          "median_price_per_m2": 1078947.3684210526,
+          "pct_vs_city_mean": 35.628577858225555,
+          "pct_vs_city_median": 40.09568610789464
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 1029,
+          "mean_price_per_m2": 1082364.573487818,
+          "median_price_per_m2": 994082.8402366864,
+          "pct_vs_city_mean": 32.22432045742194,
+          "pct_vs_city_median": 29.07646992535713
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 401,
+          "mean_price_per_m2": 992422.6205210714,
+          "median_price_per_m2": 935114.5038167939,
+          "pct_vs_city_mean": 21.236790097555325,
+          "pct_vs_city_median": 21.41973912348718
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 879,
+          "mean_price_per_m2": 944185.82752665,
+          "median_price_per_m2": 905000.0,
+          "pct_vs_city_mean": 15.344064734067198,
+          "pct_vs_city_median": 17.509527932938962
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 1599,
+          "mean_price_per_m2": 946356.8232463406,
+          "median_price_per_m2": 897777.7777777778,
+          "pct_vs_city_mean": 15.609278914929604,
+          "pct_vs_city_median": 16.571760061159814
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 1348,
+          "mean_price_per_m2": 927450.9058878615,
+          "median_price_per_m2": 870000.0,
+          "pct_vs_city_mean": 13.299685514903903,
+          "pct_vs_city_median": 12.964960554317017
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 1069,
+          "mean_price_per_m2": 787189.219370494,
+          "median_price_per_m2": 758620.6896551724,
+          "pct_vs_city_mean": -3.8350273537999247,
+          "pct_vs_city_median": -1.497061744154804
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 1953,
+          "mean_price_per_m2": 700182.9316107649,
+          "median_price_per_m2": 682852.8072837632,
+          "pct_vs_city_mean": -14.463929626055027,
+          "pct_vs_city_median": -11.335125931936851
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 1696,
+          "mean_price_per_m2": 677471.8859528765,
+          "median_price_per_m2": 660623.4618539787,
+          "pct_vs_city_mean": -17.238366865177746,
+          "pct_vs_city_median": -14.221490448745921
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 1425,
+          "mean_price_per_m2": 707255.6970362319,
+          "median_price_per_m2": 687500.0,
+          "pct_vs_city_mean": -13.599903192592278,
+          "pct_vs_city_median": -10.731712205640298
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 677,
+          "mean_price_per_m2": 682932.0649696186,
+          "median_price_per_m2": 661384.6153846154,
+          "pct_vs_city_mean": -16.57133795666671,
+          "pct_vs_city_median": -14.122658634304363
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 496,
+          "mean_price_per_m2": 673690.8222897005,
+          "median_price_per_m2": 666666.6666666666,
+          "pct_vs_city_mean": -17.700270909079197,
+          "pct_vs_city_median": -13.43681183577241
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/almaty/"
+      }
+    },
+    {
+      "id": "astana",
+      "city": "Astana",
+      "center": {
+        "lat": 51.1282,
+        "lon": 71.4305
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": 3087156,
+      "n_sectors": 16,
+      "n_listings": 18901,
+      "city_mean_price_per_m2": 665149.1194450572,
+      "city_median_price_per_m2": 638297.8723404255,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 637495.8057764336,
+        "west_mean": 682043.0251168514,
+        "east_pct_vs_city": -4.157460764842513,
+        "west_pct_vs_city": 2.5398674038520808,
+        "east_cheaper_than_west": true
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 681,
+          "mean_price_per_m2": 513420.8757585758,
+          "median_price_per_m2": 493750.0,
+          "pct_vs_city_mean": -22.811162076418345,
+          "pct_vs_city_median": -22.645833333333332
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 441,
+          "mean_price_per_m2": 549205.5810528805,
+          "median_price_per_m2": 509615.3846153846,
+          "pct_vs_city_mean": -17.431209784793822,
+          "pct_vs_city_median": -20.160256410256405
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 740,
+          "mean_price_per_m2": 557643.716615466,
+          "median_price_per_m2": 514705.8823529412,
+          "pct_vs_city_mean": -16.162601691374768,
+          "pct_vs_city_median": -19.362745098039202
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 906,
+          "mean_price_per_m2": 531592.9534633154,
+          "median_price_per_m2": 500000.0,
+          "pct_vs_city_mean": -20.07913144246053,
+          "pct_vs_city_median": -21.666666666666668
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 1504,
+          "mean_price_per_m2": 580457.874051653,
+          "median_price_per_m2": 550000.0,
+          "pct_vs_city_mean": -12.732670452012817,
+          "pct_vs_city_median": -13.83333333333333
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 1970,
+          "mean_price_per_m2": 673824.6528740725,
+          "median_price_per_m2": 653846.1538461539,
+          "pct_vs_city_mean": 1.3042990173772528,
+          "pct_vs_city_median": 2.4358974358974494
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 340,
+          "mean_price_per_m2": 679311.1602814943,
+          "median_price_per_m2": 630860.2150537635,
+          "pct_vs_city_mean": 2.129152760249098,
+          "pct_vs_city_median": -1.1652329749103796
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 1230,
+          "mean_price_per_m2": 780802.3836772087,
+          "median_price_per_m2": 773623.5119047619,
+          "pct_vs_city_mean": 17.387569321093377,
+          "pct_vs_city_median": 21.20101686507936
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 2187,
+          "mean_price_per_m2": 754743.9507535237,
+          "median_price_per_m2": 735181.8875604172,
+          "pct_vs_city_mean": 13.469886479473448,
+          "pct_vs_city_median": 15.1784957177987
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 615,
+          "mean_price_per_m2": 777881.0197223632,
+          "median_price_per_m2": 757000.0,
+          "pct_vs_city_mean": 16.948364957824747,
+          "pct_vs_city_median": 18.596666666666685
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 1502,
+          "mean_price_per_m2": 709554.192499915,
+          "median_price_per_m2": 700000.0,
+          "pct_vs_city_mean": 6.67595757954329,
+          "pct_vs_city_median": 9.666666666666668
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 1007,
+          "mean_price_per_m2": 704677.3866581733,
+          "median_price_per_m2": 685714.2857142857,
+          "pct_vs_city_mean": 5.942767727948728,
+          "pct_vs_city_median": 7.428571428571429
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 1781,
+          "mean_price_per_m2": 688308.3899044484,
+          "median_price_per_m2": 672619.0476190476,
+          "pct_vs_city_mean": 3.481816299886753,
+          "pct_vs_city_median": 5.37698412698413
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 1742,
+          "mean_price_per_m2": 724275.4363613386,
+          "median_price_per_m2": 694210.1740294511,
+          "pct_vs_city_mean": 8.889182167994324,
+          "pct_vs_city_median": 8.759593931280673
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 1214,
+          "mean_price_per_m2": 612251.0357637982,
+          "median_price_per_m2": 561515.8555802212,
+          "pct_vs_city_mean": -7.952815712271056,
+          "pct_vs_city_median": -12.029182625765344
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 1041,
+          "mean_price_per_m2": 536838.1794449914,
+          "median_price_per_m2": 500000.0,
+          "pct_vs_city_mean": -19.290552486503685,
+          "pct_vs_city_median": -21.666666666666668
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/astana/"
+      }
+    },
+    {
+      "id": "karaganda",
+      "city": "Karaganda",
+      "center": {
+        "lat": 49.799977,
+        "lon": 73.125948
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": 3386005,
+      "n_sectors": 16,
+      "n_listings": 8769,
+      "city_mean_price_per_m2": 415461.5114222655,
+      "city_median_price_per_m2": 397790.05524861877,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 499445.10089318955,
+        "west_mean": 467730.79912068404,
+        "east_pct_vs_city": 20.21452942377737,
+        "west_pct_vs_city": 12.5810180393084,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 16,
+          "mean_price_per_m2": 238523.9297252972,
+          "median_price_per_m2": 231770.8333333333,
+          "pct_vs_city_mean": -42.58820055105731,
+          "pct_vs_city_median": -41.73538773148149
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 1323,
+          "mean_price_per_m2": 253815.16755711698,
+          "median_price_per_m2": 246031.74603174604,
+          "pct_vs_city_mean": -38.90765797095821,
+          "pct_vs_city_median": -38.15035273368606
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 903,
+          "mean_price_per_m2": 375494.4662806708,
+          "median_price_per_m2": 359477.1241830065,
+          "pct_vs_city_mean": -9.619915213029962,
+          "pct_vs_city_median": -9.631445170660857
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 66,
+          "mean_price_per_m2": 387676.9898081756,
+          "median_price_per_m2": 370864.6611244188,
+          "pct_vs_city_mean": -6.687628300146042,
+          "pct_vs_city_median": -6.768744911778057
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 281,
+          "mean_price_per_m2": 490780.8100329903,
+          "median_price_per_m2": 470588.23529411765,
+          "pct_vs_city_mean": 18.129067684965893,
+          "pct_vs_city_median": 18.300653594771244
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 979,
+          "mean_price_per_m2": 506694.54533542576,
+          "median_price_per_m2": 482142.85714285716,
+          "pct_vs_city_mean": 21.959443030195192,
+          "pct_vs_city_median": 21.20535714285716
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 1268,
+          "mean_price_per_m2": 495768.01857675955,
+          "median_price_per_m2": 470710.7843137255,
+          "pct_vs_city_mean": 19.329469745483195,
+          "pct_vs_city_median": 18.331461056644894
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 1080,
+          "mean_price_per_m2": 421156.49150625203,
+          "median_price_per_m2": 400000.0,
+          "pct_vs_city_mean": 1.3707599687130312,
+          "pct_vs_city_median": 0.5555555555555536
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 546,
+          "mean_price_per_m2": 442704.7956856628,
+          "median_price_per_m2": 413032.3450134771,
+          "pct_vs_city_mean": 6.557354535714821,
+          "pct_vs_city_median": 3.831742288110207
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 7,
+          "mean_price_per_m2": 304356.3000509715,
+          "median_price_per_m2": 310000.0,
+          "pct_vs_city_mean": -26.7426002930917,
+          "pct_vs_city_median": -22.069444444444443
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 150,
+          "mean_price_per_m2": 340165.9074888955,
+          "median_price_per_m2": 345774.2914979757,
+          "pct_vs_city_mean": -18.12336446656818,
+          "pct_vs_city_median": -13.076185053981105
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 429,
+          "mean_price_per_m2": 393692.60981549526,
+          "median_price_per_m2": 379310.3448275862,
+          "pct_vs_city_mean": -5.239691525755996,
+          "pct_vs_city_median": -4.645593869731801
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 541,
+          "mean_price_per_m2": 483495.74127062096,
+          "median_price_per_m2": 451612.9032258064,
+          "pct_vs_city_mean": 16.375579440668588,
+          "pct_vs_city_median": 13.53046594982079
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 529,
+          "mean_price_per_m2": 468407.0506186969,
+          "median_price_per_m2": 444711.53846153844,
+          "pct_vs_city_mean": 12.743789193656196,
+          "pct_vs_city_median": 11.795539529914523
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 304,
+          "mean_price_per_m2": 438498.6585102739,
+          "median_price_per_m2": 417336.54876741697,
+          "pct_vs_city_mean": 5.544953372249672,
+          "pct_vs_city_median": 4.913771287364543
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 347,
+          "mean_price_per_m2": 331513.7970430115,
+          "median_price_per_m2": 312500.0,
+          "pct_vs_city_mean": -20.20589442614612,
+          "pct_vs_city_median": -21.44097222222222
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/karaganda/"
+      }
+    },
+    {
+      "id": "aktobe",
+      "city": "Aktobe",
+      "center": {
+        "lat": 50.2833,
+        "lon": 57.1667
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": 14210662,
+      "n_sectors": 16,
+      "n_listings": 10859,
+      "city_mean_price_per_m2": 342630.39354673907,
+      "city_median_price_per_m2": 336538.46153846156,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 307752.9965192541,
+        "west_mean": 354583.64760066685,
+        "east_pct_vs_city": -10.17930623913761,
+        "west_pct_vs_city": 3.4886730071415073,
+        "east_cheaper_than_west": true
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 518,
+          "mean_price_per_m2": 304505.874898676,
+          "median_price_per_m2": 297382.1654010061,
+          "pct_vs_city_mean": -11.127010144493333,
+          "pct_vs_city_median": -11.635013709415333
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 191,
+          "mean_price_per_m2": 325417.86616469856,
+          "median_price_per_m2": 322222.22222222225,
+          "pct_vs_city_mean": -5.023642883477153,
+          "pct_vs_city_median": -4.253968253968255
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 126,
+          "mean_price_per_m2": 353598.47971351404,
+          "median_price_per_m2": 331666.6666666666,
+          "pct_vs_city_mean": 3.201142214279007,
+          "pct_vs_city_median": -1.4476190476190642
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 687,
+          "mean_price_per_m2": 293312.01711841434,
+          "median_price_per_m2": 290322.5806451613,
+          "pct_vs_city_mean": -14.394045991602056,
+          "pct_vs_city_median": -13.732718894009233
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 963,
+          "mean_price_per_m2": 302820.002386705,
+          "median_price_per_m2": 300000.0,
+          "pct_vs_city_mean": -11.619048371026498,
+          "pct_vs_city_median": -10.857142857142865
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 642,
+          "mean_price_per_m2": 305780.9043816061,
+          "median_price_per_m2": 301165.09354458115,
+          "pct_vs_city_mean": -10.754880436520953,
+          "pct_vs_city_median": -10.510943632467317
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 624,
+          "mean_price_per_m2": 317394.9139904316,
+          "median_price_per_m2": 317619.0476190476,
+          "pct_vs_city_mean": -7.36521920752049,
+          "pct_vs_city_median": -5.62176870748301
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 72,
+          "mean_price_per_m2": 387002.75623105466,
+          "median_price_per_m2": 383328.4586136297,
+          "pct_vs_city_mean": 12.950503959965442,
+          "pct_vs_city_median": 13.903313416621387
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 181,
+          "mean_price_per_m2": 382310.7472359816,
+          "median_price_per_m2": 396270.3962703963,
+          "pct_vs_city_mean": 11.581095675281826,
+          "pct_vs_city_median": 17.74891774891776
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 565,
+          "mean_price_per_m2": 419046.57253523124,
+          "median_price_per_m2": 422222.22222222225,
+          "pct_vs_city_mean": 22.30280221128953,
+          "pct_vs_city_median": 25.460317460317448
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 1421,
+          "mean_price_per_m2": 389281.85792669427,
+          "median_price_per_m2": 393700.7874015748,
+          "pct_vs_city_mean": 13.615681871372388,
+          "pct_vs_city_median": 16.98537682789649
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 1516,
+          "mean_price_per_m2": 376015.7030036115,
+          "median_price_per_m2": 375000.0,
+          "pct_vs_city_mean": 9.743826025264223,
+          "pct_vs_city_median": 11.42857142857141
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 1173,
+          "mean_price_per_m2": 387940.2288701884,
+          "median_price_per_m2": 386740.3314917127,
+          "pct_vs_city_mean": 13.224114432588575,
+          "pct_vs_city_median": 14.917127071823199
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 469,
+          "mean_price_per_m2": 348264.87035068596,
+          "median_price_per_m2": 337909.99237223493,
+          "pct_vs_city_mean": 1.6444766459920768,
+          "pct_vs_city_median": 0.40754059060694736
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 567,
+          "mean_price_per_m2": 290802.75994827226,
+          "median_price_per_m2": 277777.77777777775,
+          "pct_vs_city_mean": -15.126397008150082,
+          "pct_vs_city_median": -17.460317460317476
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 1144,
+          "mean_price_per_m2": 287050.72888589307,
+          "median_price_per_m2": 283333.3333333333,
+          "pct_vs_city_mean": -16.22146362601199,
+          "pct_vs_city_median": -15.809523809523817
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/aktobe/"
+      }
+    },
+    {
+      "id": "shymkent",
+      "city": "Shymkent",
+      "center": {
+        "lat": 42.3419,
+        "lon": 69.5901
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": 3389772,
+      "n_sectors": 16,
+      "n_listings": 9645,
+      "city_mean_price_per_m2": 475317.8356044138,
+      "city_median_price_per_m2": 447019.8675496689,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 444886.3491279268,
+        "west_mean": 391473.02544909634,
+        "east_pct_vs_city": -6.4023447463927745,
+        "west_pct_vs_city": -17.63973574622978,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 346,
+          "mean_price_per_m2": 455521.42588247324,
+          "median_price_per_m2": 446049.896049896,
+          "pct_vs_city_mean": -4.164878369600311,
+          "pct_vs_city_median": -0.21698621698622578
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 2176,
+          "mean_price_per_m2": 537710.937437856,
+          "median_price_per_m2": 525158.2278481013,
+          "pct_vs_city_mean": 13.126606485132864,
+          "pct_vs_city_median": 17.479840600093777
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 859,
+          "mean_price_per_m2": 451755.43108745356,
+          "median_price_per_m2": 429687.5,
+          "pct_vs_city_mean": -4.957189222028314,
+          "pct_vs_city_median": -3.877314814814814
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 1518,
+          "mean_price_per_m2": 533270.5531676091,
+          "median_price_per_m2": 500000.0,
+          "pct_vs_city_mean": 12.192413838101125,
+          "pct_vs_city_median": 11.851851851851848
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 1346,
+          "mean_price_per_m2": 462710.51280876057,
+          "median_price_per_m2": 430536.1305361305,
+          "pct_vs_city_mean": -2.6523984271748957,
+          "pct_vs_city_median": -3.6874730208063644
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 571,
+          "mean_price_per_m2": 403918.6472868705,
+          "median_price_per_m2": 392857.14285714284,
+          "pct_vs_city_mean": -15.021356862561685,
+          "pct_vs_city_median": -12.116402116402124
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 281,
+          "mean_price_per_m2": 442755.5072661505,
+          "median_price_per_m2": 416666.6666666667,
+          "pct_vs_city_mean": -6.850643064310235,
+          "pct_vs_city_median": -6.79012345679012
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 581,
+          "mean_price_per_m2": 435435.14417205815,
+          "median_price_per_m2": 406250.0,
+          "pct_vs_city_mean": -8.390741614322316,
+          "pct_vs_city_median": -9.120370370370367
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 741,
+          "mean_price_per_m2": 413172.41422715795,
+          "median_price_per_m2": 402631.5789473684,
+          "pct_vs_city_mean": -13.074498098358077,
+          "pct_vs_city_median": -9.92982456140351
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 740,
+          "mean_price_per_m2": 431258.10077074333,
+          "median_price_per_m2": 407192.075796727,
+          "pct_vs_city_mean": -9.269531150171161,
+          "pct_vs_city_median": -8.909624525472925
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 164,
+          "mean_price_per_m2": 402390.23319005023,
+          "median_price_per_m2": 399335.5481727575,
+          "pct_vs_city_mean": -15.342913089223531,
+          "pct_vs_city_median": -10.667158853205361
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 76,
+          "mean_price_per_m2": 419720.1481263311,
+          "median_price_per_m2": 396428.5714285714,
+          "pct_vs_city_mean": -11.696949559526782,
+          "pct_vs_city_median": -11.317460317460327
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 38,
+          "mean_price_per_m2": 357563.77295787144,
+          "median_price_per_m2": 349877.45098039217,
+          "pct_vs_city_mean": -24.773752177173492,
+          "pct_vs_city_median": -21.731118373275237
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 56,
+          "mean_price_per_m2": 357463.69980300014,
+          "median_price_per_m2": 341641.7910447761,
+          "pct_vs_city_mean": -24.794806122002644,
+          "pct_vs_city_median": -23.573466003316756
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 30,
+          "mean_price_per_m2": 497908.819810694,
+          "median_price_per_m2": 480583.7834538741,
+          "pct_vs_city_mean": 4.752816434408258,
+          "pct_vs_city_median": 7.508372298570354
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 122,
+          "mean_price_per_m2": 464224.129964156,
+          "median_price_per_m2": 434210.5263157895,
+          "pct_vs_city_mean": -2.333955263040166,
+          "pct_vs_city_median": -2.8654970760233933
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/shymkent/"
+      }
+    },
+    {
+      "id": "taraz",
+      "city": "Taraz",
+      "center": {
+        "lat": 42.9,
+        "lon": 71.3667
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 4727,
+      "city_mean_price_per_m2": 318954.8291872382,
+      "city_median_price_per_m2": 310344.8275862069,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 368785.5306909849,
+        "west_mean": 320606.9950545666,
+        "east_pct_vs_city": 15.62312181656742,
+        "west_pct_vs_city": 0.5179936831614995,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 211,
+          "mean_price_per_m2": 344970.6072762159,
+          "median_price_per_m2": 333333.3333333333,
+          "pct_vs_city_mean": 8.156571309884608,
+          "pct_vs_city_median": 7.407407407407396
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 312,
+          "mean_price_per_m2": 295484.1606253459,
+          "median_price_per_m2": 280905.56112224446,
+          "pct_vs_city_mean": -7.358618341569034,
+          "pct_vs_city_median": -9.485985860610125
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 205,
+          "mean_price_per_m2": 321639.90374436864,
+          "median_price_per_m2": 313559.3220338983,
+          "pct_vs_city_mean": 0.841835367087107,
+          "pct_vs_city_median": 1.0357815442561202
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 79,
+          "mean_price_per_m2": 362880.0214819111,
+          "median_price_per_m2": 361290.32258064515,
+          "pct_vs_city_mean": 13.771602833731444,
+          "pct_vs_city_median": 16.415770609319004
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 186,
+          "mean_price_per_m2": 319908.8414168045,
+          "median_price_per_m2": 312876.5060240964,
+          "pct_vs_city_mean": 0.2991057486094073,
+          "pct_vs_city_median": 0.8157630522088288
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 132,
+          "mean_price_per_m2": 413657.808580556,
+          "median_price_per_m2": 413627.32095490716,
+          "pct_vs_city_mean": 29.69165873256734,
+          "pct_vs_city_median": 33.27991452991452
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 222,
+          "mean_price_per_m2": 383055.45647285046,
+          "median_price_per_m2": 375000.0,
+          "pct_vs_city_mean": 20.09708630182956,
+          "pct_vs_city_median": 20.833333333333325
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 177,
+          "mean_price_per_m2": 341736.5389677001,
+          "median_price_per_m2": 335849.0566037736,
+          "pct_vs_city_mean": 7.142613215330318,
+          "pct_vs_city_median": 8.218029350104828
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 77,
+          "mean_price_per_m2": 325589.44614019315,
+          "median_price_per_m2": 325000.0,
+          "pct_vs_city_mean": 2.0801117731502394,
+          "pct_vs_city_median": 4.722222222222228
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 110,
+          "mean_price_per_m2": 318437.15106701327,
+          "median_price_per_m2": 300000.0,
+          "pct_vs_city_mean": -0.16230452492099756,
+          "pct_vs_city_median": -3.3333333333333326
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 985,
+          "mean_price_per_m2": 297943.6323910382,
+          "median_price_per_m2": 293333.3333333333,
+          "pct_vs_city_mean": -6.58751486840341,
+          "pct_vs_city_median": -5.481481481481487
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 1016,
+          "mean_price_per_m2": 300158.01947463275,
+          "median_price_per_m2": 293218.3908045977,
+          "pct_vs_city_mean": -5.893251329821069,
+          "pct_vs_city_median": -5.518518518518523
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 436,
+          "mean_price_per_m2": 312284.3292899998,
+          "median_price_per_m2": 300000.0,
+          "pct_vs_city_mean": -2.0913619380638293,
+          "pct_vs_city_median": -3.3333333333333326
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 265,
+          "mean_price_per_m2": 329922.5948651365,
+          "median_price_per_m2": 329985.6384505021,
+          "pct_vs_city_mean": 3.4386579773212356,
+          "pct_vs_city_median": 6.328705722939576
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 83,
+          "mean_price_per_m2": 334583.4808804716,
+          "median_price_per_m2": 329268.2926829268,
+          "pct_vs_city_mean": 4.899957694027823,
+          "pct_vs_city_median": 6.097560975609739
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 231,
+          "mean_price_per_m2": 340238.01557687577,
+          "median_price_per_m2": 326388.8888888889,
+          "pct_vs_city_mean": 6.672790138927032,
+          "pct_vs_city_median": 5.169753086419737
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/taraz/"
+      }
+    },
+    {
+      "id": "oskemen",
+      "city": "Oskemen",
+      "center": {
+        "lat": 49.9483,
+        "lon": 82.6286
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 6480,
+      "city_mean_price_per_m2": 437120.1427590185,
+      "city_median_price_per_m2": 429865.5517297918,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 402528.3018491035,
+        "west_mean": 405434.7959898554,
+        "east_pct_vs_city": -7.913577418688133,
+        "west_pct_vs_city": -7.248658588270784,
+        "east_cheaper_than_west": true
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 111,
+          "mean_price_per_m2": 451570.9192606543,
+          "median_price_per_m2": 463258.785942492,
+          "pct_vs_city_mean": 3.305904964805606,
+          "pct_vs_city_median": 7.768297338161867
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 298,
+          "mean_price_per_m2": 365178.33831784094,
+          "median_price_per_m2": 355555.55555555556,
+          "pct_vs_city_mean": -16.45813070683375,
+          "pct_vs_city_median": -17.286799529576303
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 260,
+          "mean_price_per_m2": 391285.034225864,
+          "median_price_per_m2": 366666.6666666667,
+          "pct_vs_city_mean": -10.485700394370323,
+          "pct_vs_city_median": -14.702012014875566
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 162,
+          "mean_price_per_m2": 390410.3202963771,
+          "median_price_per_m2": 377504.96031746035,
+          "pct_vs_city_mean": -10.685808749928105,
+          "pct_vs_city_median": -12.180690265044703
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 169,
+          "mean_price_per_m2": 455430.0422515633,
+          "median_price_per_m2": 441176.4705882353,
+          "pct_vs_city_mean": 4.188756751628087,
+          "pct_vs_city_median": 2.6312689660588084
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 107,
+          "mean_price_per_m2": 395839.5630124248,
+          "median_price_per_m2": 395752.8957528958,
+          "pct_vs_city_mean": -9.443760583998396,
+          "pct_vs_city_median": -7.93565705361261
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 85,
+          "mean_price_per_m2": 305767.1362903848,
+          "median_price_per_m2": 287234.0425531915,
+          "pct_vs_city_mean": -30.049634784514556,
+          "pct_vs_city_median": -33.18049297103405
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 229,
+          "mean_price_per_m2": 452882.7096473526,
+          "median_price_per_m2": 441441.4414414414,
+          "pct_vs_city_mean": 3.6060033264181612,
+          "pct_vs_city_median": 2.6929093678402127
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 1248,
+          "mean_price_per_m2": 482342.5463984007,
+          "median_price_per_m2": 469542.3623995053,
+          "pct_vs_city_mean": 10.345531860862556,
+          "pct_vs_city_median": 9.230051235799852
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 1362,
+          "mean_price_per_m2": 478785.38184940733,
+          "median_price_per_m2": 460000.0,
+          "pct_vs_city_mean": 9.531759124026129,
+          "pct_vs_city_median": 7.010203108610646
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 37,
+          "mean_price_per_m2": 542905.6334655385,
+          "median_price_per_m2": 542857.1428571428,
+          "pct_vs_city_mean": 24.20055274479511,
+          "pct_vs_city_median": 26.285332861093313
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 151,
+          "mean_price_per_m2": 503775.3906580295,
+          "median_price_per_m2": 500000.0,
+          "pct_vs_city_mean": 15.24872486504416,
+          "pct_vs_city_median": 16.315438161533315
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 231,
+          "mean_price_per_m2": 524336.158754193,
+          "median_price_per_m2": 525000.0,
+          "pct_vs_city_mean": 19.952412955551235,
+          "pct_vs_city_median": 22.131210069609985
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 571,
+          "mean_price_per_m2": 408863.8464690828,
+          "median_price_per_m2": 409090.9090909091,
+          "pct_vs_city_mean": -6.4641945144846,
+          "pct_vs_city_median": -4.832823322381818
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 1154,
+          "mean_price_per_m2": 379937.22006073844,
+          "median_price_per_m2": 378358.6308091985,
+          "pct_vs_city_mean": -13.081740488404957,
+          "pct_vs_city_median": -11.982100150460518
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 305,
+          "mean_price_per_m2": 381410.9134112844,
+          "median_price_per_m2": 363636.36363636365,
+          "pct_vs_city_mean": -12.744603576515178,
+          "pct_vs_city_median": -15.406954064339406
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/ust-kamenogorsk/"
+      }
+    },
+    {
+      "id": "pavlodar",
+      "city": "Pavlodar",
+      "center": {
+        "lat": 52.2873,
+        "lon": 76.9674
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 5164,
+      "city_mean_price_per_m2": 434859.8299219756,
+      "city_median_price_per_m2": 424107.14285714284,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 434511.127351859,
+        "west_mean": 415461.68535054335,
+        "east_pct_vs_city": -0.0801873491463212,
+        "west_pct_vs_city": -4.460780977381318,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 111,
+          "mean_price_per_m2": 417428.3902855219,
+          "median_price_per_m2": 403846.1538461539,
+          "pct_vs_city_mean": -4.008519168022795,
+          "pct_vs_city_median": -4.777327935222663
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 124,
+          "mean_price_per_m2": 398772.8322251128,
+          "median_price_per_m2": 394353.1534954407,
+          "pct_vs_city_mean": -8.298535577162337,
+          "pct_vs_city_median": -7.0156774916013465
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 130,
+          "mean_price_per_m2": 384176.5181908579,
+          "median_price_per_m2": 395923.55488608545,
+          "pct_vs_city_mean": -11.6550916510756,
+          "pct_vs_city_median": -6.64539337422827
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 300,
+          "mean_price_per_m2": 363795.3234108265,
+          "median_price_per_m2": 364683.30134357006,
+          "pct_vs_city_mean": -16.341934025936546,
+          "pct_vs_city_median": -14.011516314779271
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 274,
+          "mean_price_per_m2": 412977.99830145267,
+          "median_price_per_m2": 406725.7470673859,
+          "pct_vs_city_mean": -5.0319275580016365,
+          "pct_vs_city_median": -4.098350165163744
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 102,
+          "mean_price_per_m2": 492583.7773284297,
+          "median_price_per_m2": 474448.0699320881,
+          "pct_vs_city_mean": 13.27415029730641,
+          "pct_vs_city_median": 11.869860699776558
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 182,
+          "mean_price_per_m2": 434382.9243969203,
+          "median_price_per_m2": 424918.29248366016,
+          "pct_vs_city_mean": -0.10966879261781193,
+          "pct_vs_city_median": 0.1912605435156589
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 912,
+          "mean_price_per_m2": 425620.78799146635,
+          "median_price_per_m2": 414870.3892966645,
+          "pct_vs_city_mean": -2.124602295909228,
+          "pct_vs_city_median": -2.1779292605759393
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 660,
+          "mean_price_per_m2": 432636.80606370326,
+          "median_price_per_m2": 426900.5847953217,
+          "pct_vs_city_mean": -0.5112046929400704,
+          "pct_vs_city_median": 0.6586642043705959
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 964,
+          "mean_price_per_m2": 473019.5844878443,
+          "median_price_per_m2": 465618.8605108055,
+          "pct_vs_city_mean": 8.775184999891916,
+          "pct_vs_city_median": 9.788026057284661
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 251,
+          "mean_price_per_m2": 519836.8242873959,
+          "median_price_per_m2": 514705.8823529412,
+          "pct_vs_city_mean": 19.541238007812133,
+          "pct_vs_city_median": 21.362229102167184
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 148,
+          "mean_price_per_m2": 494404.4571503876,
+          "median_price_per_m2": 483687.0026525199,
+          "pct_vs_city_mean": 13.692832294740986,
+          "pct_vs_city_median": 14.048303783331018
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 99,
+          "mean_price_per_m2": 448080.1500289185,
+          "median_price_per_m2": 430513.5951661631,
+          "pct_vs_city_mean": 3.040133670041434,
+          "pct_vs_city_median": 1.5105740181268867
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 569,
+          "mean_price_per_m2": 414387.7955404848,
+          "median_price_per_m2": 397727.2727272727,
+          "pct_vs_city_mean": -4.7077317730552455,
+          "pct_vs_city_median": -6.2200956937799035
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 241,
+          "mean_price_per_m2": 404597.8484159545,
+          "median_price_per_m2": 383333.3333333333,
+          "pct_vs_city_mean": -6.959019763092589,
+          "pct_vs_city_median": -9.614035087719298
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 97,
+          "mean_price_per_m2": 384454.8568504872,
+          "median_price_per_m2": 398888.8888888889,
+          "pct_vs_city_mean": -11.591085127484025,
+          "pct_vs_city_median": -5.9461988304093545
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/pavlodar/"
+      }
+    },
+    {
+      "id": "atyrau",
+      "city": "Atyrau",
+      "center": {
+        "lat": 47.1167,
+        "lon": 51.8833
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 5667,
+      "city_mean_price_per_m2": 416208.9765746549,
+      "city_median_price_per_m2": 387096.77419354836,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 409355.254202511,
+        "west_mean": 420349.03544061386,
+        "east_pct_vs_city": -1.6467021995895337,
+        "west_pct_vs_city": 0.9947067696691958,
+        "east_cheaper_than_west": true
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 1,
+          "mean_price_per_m2": 364259.5978062157,
+          "median_price_per_m2": 364259.5978062157,
+          "pct_vs_city_mean": -12.481561353139426,
+          "pct_vs_city_median": -5.899603900060946
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 28,
+          "mean_price_per_m2": 424548.701379633,
+          "median_price_per_m2": 420580.0238408934,
+          "pct_vs_city_mean": 2.003734968335591,
+          "pct_vs_city_median": 8.649839492230793
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 36,
+          "mean_price_per_m2": 306873.4213870606,
+          "median_price_per_m2": 265531.00184487045,
+          "pct_vs_city_mean": -26.269389018807697,
+          "pct_vs_city_median": -31.404491190075134
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 479,
+          "mean_price_per_m2": 329565.0092775349,
+          "median_price_per_m2": 326086.95652173914,
+          "pct_vs_city_mean": -20.817419174903062,
+          "pct_vs_city_median": -15.760869565217384
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 494,
+          "mean_price_per_m2": 346741.81260537106,
+          "median_price_per_m2": 323380.8674985146,
+          "pct_vs_city_mean": -16.690453084647395,
+          "pct_vs_city_median": -16.45994256288372
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 925,
+          "mean_price_per_m2": 442586.4838957799,
+          "median_price_per_m2": 412698.4126984127,
+          "pct_vs_city_mean": 6.337563292893966,
+          "pct_vs_city_median": 6.613756613756627
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 559,
+          "mean_price_per_m2": 409698.9978209607,
+          "median_price_per_m2": 392857.14285714284,
+          "pct_vs_city_mean": -1.5641130105531365,
+          "pct_vs_city_median": 1.4880952380952328
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 494,
+          "mean_price_per_m2": 426765.5022773014,
+          "median_price_per_m2": 407539.68253968254,
+          "pct_vs_city_mean": 2.5363522405319694,
+          "pct_vs_city_median": 5.281084656084656
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 807,
+          "mean_price_per_m2": 391481.5431029061,
+          "median_price_per_m2": 365079.3650793651,
+          "pct_vs_city_mean": -5.9411100825485175,
+          "pct_vs_city_median": -5.687830687830675
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 212,
+          "mean_price_per_m2": 360783.80368980643,
+          "median_price_per_m2": 354974.3196740036,
+          "pct_vs_city_mean": -13.316669270564596,
+          "pct_vs_city_median": -8.298300750882404
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 131,
+          "mean_price_per_m2": 449385.4476739056,
+          "median_price_per_m2": 434153.4008683068,
+          "pct_vs_city_mean": 7.971108978064012,
+          "pct_vs_city_median": 12.156295224312608
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 826,
+          "mean_price_per_m2": 512162.4601471828,
+          "median_price_per_m2": 495709.4614967135,
+          "pct_vs_city_mean": 23.0541600429218,
+          "pct_vs_city_median": 28.058277553317666
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 547,
+          "mean_price_per_m2": 422759.9863342834,
+          "median_price_per_m2": 406666.6666666667,
+          "pct_vs_city_mean": 1.5739712808557016,
+          "pct_vs_city_median": 5.055555555555569
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 117,
+          "mean_price_per_m2": 413755.5734367818,
+          "median_price_per_m2": 411931.8181818182,
+          "pct_vs_city_mean": -0.5894642537660477,
+          "pct_vs_city_median": 6.415719696969702
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 3,
+          "mean_price_per_m2": 237897.34064429728,
+          "median_price_per_m2": 232558.13953488372,
+          "pct_vs_city_mean": -42.841852522701195,
+          "pct_vs_city_median": -39.922480620155035
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 8,
+          "mean_price_per_m2": 283556.1785847862,
+          "median_price_per_m2": 275871.45969498914,
+          "pct_vs_city_mean": -31.871681164011356,
+          "pct_vs_city_median": -28.73320624546113
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/atyrau/"
+      }
+    },
+    {
+      "id": "semey",
+      "city": "Semey",
+      "center": {
+        "lat": 50.4111,
+        "lon": 80.2275
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 5594,
+      "city_mean_price_per_m2": 430068.8460332341,
+      "city_median_price_per_m2": 420107.8982081191,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 485120.9512881445,
+        "west_mean": 230999.93949972963,
+        "east_pct_vs_city": 12.800765682677739,
+        "west_pct_vs_city": -46.28768355802298,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 332,
+          "mean_price_per_m2": 415303.33424944297,
+          "median_price_per_m2": 400000.0,
+          "pct_vs_city_mean": -3.4332902557303813,
+          "pct_vs_city_median": -4.786365191867392
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 725,
+          "mean_price_per_m2": 438438.12650188035,
+          "median_price_per_m2": 433996.383363472,
+          "pct_vs_city_mean": 1.9460327214679385,
+          "pct_vs_city_median": 3.305932884049856
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 285,
+          "mean_price_per_m2": 441940.3063044108,
+          "median_price_per_m2": 432098.76543209876,
+          "pct_vs_city_mean": 2.7603627606774594,
+          "pct_vs_city_median": 2.854235132242011
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 482,
+          "mean_price_per_m2": 484940.00886933523,
+          "median_price_per_m2": 493701.09546165884,
+          "pct_vs_city_mean": 12.758692786563962,
+          "pct_vs_city_median": 17.517689519153514
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 544,
+          "mean_price_per_m2": 496631.4410942256,
+          "median_price_per_m2": 477777.77777777775,
+          "pct_vs_city_mean": 15.477195261859954,
+          "pct_vs_city_median": 13.727397131936158
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 326,
+          "mean_price_per_m2": 472629.31681368285,
+          "median_price_per_m2": 466767.0682730924,
+          "pct_vs_city_mean": 9.896199451089704,
+          "pct_vs_city_median": 11.1064729475423
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 23,
+          "mean_price_per_m2": 389928.18538233696,
+          "median_price_per_m2": 333333.3333333333,
+          "pct_vs_city_mean": -9.333542994601196,
+          "pct_vs_city_median": -20.655304326556156
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 777,
+          "mean_price_per_m2": 410127.8284417703,
+          "median_price_per_m2": 407949.7907949791,
+          "pct_vs_city_mean": -4.636703582552181,
+          "pct_vs_city_median": -2.89404399798191
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 1003,
+          "mean_price_per_m2": 406909.26899327623,
+          "median_price_per_m2": 400000.0,
+          "pct_vs_city_mean": -5.385085958578872,
+          "pct_vs_city_median": -4.786365191867392
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 382,
+          "mean_price_per_m2": 424049.142833004,
+          "median_price_per_m2": 417439.693877551,
+          "pct_vs_city_mean": -1.3997068738536123,
+          "pct_vs_city_median": -0.6351235818104706
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 425,
+          "mean_price_per_m2": 403884.47687586123,
+          "median_price_per_m2": 400000.0,
+          "pct_vs_city_mean": -6.088413378203505,
+          "pct_vs_city_median": -4.786365191867392
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 126,
+          "mean_price_per_m2": 354927.92301792814,
+          "median_price_per_m2": 350685.0367979093,
+          "pct_vs_city_mean": -17.47183589519975,
+          "pct_vs_city_median": -16.525007434118287
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 31,
+          "mean_price_per_m2": 230999.93949972963,
+          "median_price_per_m2": 215384.61538461538,
+          "pct_vs_city_mean": -46.28768355802298,
+          "pct_vs_city_median": -48.731119718697826
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 0,
+          "mean_price_per_m2": null,
+          "median_price_per_m2": null,
+          "pct_vs_city_mean": null,
+          "pct_vs_city_median": null
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 0,
+          "mean_price_per_m2": null,
+          "median_price_per_m2": null,
+          "pct_vs_city_mean": null,
+          "pct_vs_city_median": null
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 133,
+          "mean_price_per_m2": 337073.5623641559,
+          "median_price_per_m2": 330812.85444234405,
+          "pct_vs_city_mean": -21.623348105036154,
+          "pct_vs_city_median": -21.25526421822681
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/semei/"
+      }
+    },
+    {
+      "id": "aktau",
+      "city": "Aktau",
+      "center": {
+        "lat": 43.6481,
+        "lon": 51.1722
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 10349,
+      "city_mean_price_per_m2": 318760.86087260133,
+      "city_median_price_per_m2": 302631.5789473684,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 254324.96193619442,
+        "west_mean": 352053.2390407623,
+        "east_pct_vs_city": -20.214495204968063,
+        "west_pct_vs_city": 10.44431178816112,
+        "east_cheaper_than_west": true
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 1737,
+          "mean_price_per_m2": 284202.57931685605,
+          "median_price_per_m2": 279411.76470588235,
+          "pct_vs_city_mean": -10.841444417342426,
+          "pct_vs_city_median": -7.672634271099743
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 446,
+          "mean_price_per_m2": 258312.31860039185,
+          "median_price_per_m2": 250000.0,
+          "pct_vs_city_mean": -18.963602402984115,
+          "pct_vs_city_median": -17.391304347826086
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 87,
+          "mean_price_per_m2": 269520.9145553706,
+          "median_price_per_m2": 282692.3076923077,
+          "pct_vs_city_mean": -15.447299954717597,
+          "pct_vs_city_median": -6.588628762541804
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 1,
+          "mean_price_per_m2": 307377.0491803279,
+          "median_price_per_m2": 307377.0491803279,
+          "pct_vs_city_mean": -3.571270218404632,
+          "pct_vs_city_median": 1.5680684248040144
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 1,
+          "mean_price_per_m2": 306122.44897959183,
+          "median_price_per_m2": 306122.44897959183,
+          "pct_vs_city_mean": -3.964856870574418,
+          "pct_vs_city_median": 1.1535048802129522
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 47,
+          "mean_price_per_m2": 231719.9346033866,
+          "median_price_per_m2": 228571.42857142858,
+          "pct_vs_city_mean": -27.306026853780608,
+          "pct_vs_city_median": -24.47204968944099
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 200,
+          "mean_price_per_m2": 259378.1559241873,
+          "median_price_per_m2": 254932.30174081237,
+          "pct_vs_city_mean": -18.629233459169072,
+          "pct_vs_city_median": -15.761500294340259
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 214,
+          "mean_price_per_m2": 264980.26936555747,
+          "median_price_per_m2": 260151.84381778742,
+          "pct_vs_city_mean": -16.871767556349482,
+          "pct_vs_city_median": -14.036782042818075
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 109,
+          "mean_price_per_m2": 266575.4230796203,
+          "median_price_per_m2": 249999.96666666667,
+          "pct_vs_city_mean": -16.371344226554186,
+          "pct_vs_city_median": -17.39131536231884
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 289,
+          "mean_price_per_m2": 259662.1530004617,
+          "median_price_per_m2": 250000.0,
+          "pct_vs_city_mean": -18.54013937293246,
+          "pct_vs_city_median": -17.391304347826086
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 210,
+          "mean_price_per_m2": 279655.2856602562,
+          "median_price_per_m2": 273349.93773349933,
+          "pct_vs_city_mean": -12.267997741408532,
+          "pct_vs_city_median": -9.675672748930653
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 231,
+          "mean_price_per_m2": 336981.2421342961,
+          "median_price_per_m2": 320000.0,
+          "pct_vs_city_mean": 5.7160032796425675,
+          "pct_vs_city_median": 5.739130434782602
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 276,
+          "mean_price_per_m2": 331583.4101073252,
+          "median_price_per_m2": 311987.70491803274,
+          "pct_vs_city_mean": 4.022623480066656,
+          "pct_vs_city_median": 3.0915894511760245
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 839,
+          "mean_price_per_m2": 319836.02401782526,
+          "median_price_per_m2": 300000.0,
+          "pct_vs_city_mean": 0.3372945920276038,
+          "pct_vs_city_median": -0.8695652173913104
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 2392,
+          "mean_price_per_m2": 365715.4113609433,
+          "median_price_per_m2": 352941.17647058825,
+          "pct_vs_city_mean": 14.730337457304143,
+          "pct_vs_city_median": 16.62404092071612
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 3270,
+          "mean_price_per_m2": 327564.17137952667,
+          "median_price_per_m2": 316176.4705882353,
+          "pct_vs_city_mean": 2.7617288028481513,
+          "pct_vs_city_median": 4.475703324808178
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/aktau/"
+      }
+    },
+    {
+      "id": "kyzylorda",
+      "city": "Kyzylorda",
+      "center": {
+        "lat": 44.8528,
+        "lon": 65.5092
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 1998,
+      "city_mean_price_per_m2": 270347.20910843596,
+      "city_median_price_per_m2": 261659.2831252517,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 251227.0502570891,
+        "west_mean": 221931.22914369797,
+        "east_pct_vs_city": -7.072445435779507,
+        "west_pct_vs_city": -17.90881441846821,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 3,
+          "mean_price_per_m2": 150341.71502256606,
+          "median_price_per_m2": 139393.9393939394,
+          "pct_vs_city_mean": -44.389396318027394,
+          "pct_vs_city_median": -46.72692757962883
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 11,
+          "mean_price_per_m2": 236608.5636582655,
+          "median_price_per_m2": 228571.42857142858,
+          "pct_vs_city_mean": -12.479746161033201,
+          "pct_vs_city_median": -12.645396776534223
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 23,
+          "mean_price_per_m2": 259523.98645926165,
+          "median_price_per_m2": 250000.0,
+          "pct_vs_city_mean": -4.0034527024960465,
+          "pct_vs_city_median": -4.455902724334305
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 4,
+          "mean_price_per_m2": 221386.55462184874,
+          "median_price_per_m2": 235714.2857142857,
+          "pct_vs_city_mean": -18.110286637710082,
+          "pct_vs_city_median": -9.91556542580092
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 9,
+          "mean_price_per_m2": 238648.7133933742,
+          "median_price_per_m2": 240000.0,
+          "pct_vs_city_mean": -11.725105585368745,
+          "pct_vs_city_median": -8.277666615360936
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 32,
+          "mean_price_per_m2": 215884.62428338602,
+          "median_price_per_m2": 217167.16192244072,
+          "pct_vs_city_mean": -20.14542151356371,
+          "pct_vs_city_median": -17.00383822480832
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 355,
+          "mean_price_per_m2": 254731.73381464384,
+          "median_price_per_m2": 249307.47922437673,
+          "pct_vs_city_mean": -5.7760815601868405,
+          "pct_vs_city_median": -4.720567813740583
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 267,
+          "mean_price_per_m2": 278138.7519398359,
+          "median_price_per_m2": 276119.4029850746,
+          "pct_vs_city_mean": 2.882050403662495,
+          "pct_vs_city_median": 5.526316394018815
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 371,
+          "mean_price_per_m2": 283041.41718938475,
+          "median_price_per_m2": 279329.6089385475,
+          "pct_vs_city_mean": 4.695520298808464,
+          "pct_vs_city_median": 6.753181313592949
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 179,
+          "mean_price_per_m2": 347326.5844573061,
+          "median_price_per_m2": 338461.53846153844,
+          "pct_vs_city_mean": 28.474263005242918,
+          "pct_vs_city_median": 29.352008619362778
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 286,
+          "mean_price_per_m2": 289060.75533480867,
+          "median_price_per_m2": 291666.6666666667,
+          "pct_vs_city_mean": 6.922041580561222,
+          "pct_vs_city_median": 11.468113488276654
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 156,
+          "mean_price_per_m2": 254243.89787445372,
+          "median_price_per_m2": 250000.0,
+          "pct_vs_city_mean": -5.9565294892773295,
+          "pct_vs_city_median": -4.455902724334305
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 209,
+          "mean_price_per_m2": 239373.2232913899,
+          "median_price_per_m2": 230769.23076923078,
+          "pct_vs_city_mean": -11.457113213483339,
+          "pct_vs_city_median": -11.80544866861628
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 49,
+          "mean_price_per_m2": 180984.75572044382,
+          "median_price_per_m2": 175000.0,
+          "pct_vs_city_mean": -33.05469795034909,
+          "pct_vs_city_median": -33.11913190703402
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 37,
+          "mean_price_per_m2": 177633.94322131525,
+          "median_price_per_m2": 173076.92307692306,
+          "pct_vs_city_mean": -34.29414573683782,
+          "pct_vs_city_median": -33.85408650146222
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 7,
+          "mean_price_per_m2": 216212.39855313807,
+          "median_price_per_m2": 175438.59649122806,
+          "pct_vs_city_mean": -20.024179548154486,
+          "pct_vs_city_median": -32.95151068374338
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/kyzylorda/"
+      }
+    },
+    {
+      "id": "kostanay",
+      "city": "Kostanay",
+      "center": {
+        "lat": 53.2144,
+        "lon": 63.6246
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 11521,
+      "city_mean_price_per_m2": 461973.18627402134,
+      "city_median_price_per_m2": 453900.70921985817,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 511815.2552336351,
+        "west_mean": 456852.53283632477,
+        "east_pct_vs_city": 10.788952787846373,
+        "west_pct_vs_city": -1.1084308764749862,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 470,
+          "mean_price_per_m2": 465835.09193107154,
+          "median_price_per_m2": 457326.4988128215,
+          "pct_vs_city_mean": 0.8359588330651535,
+          "pct_vs_city_median": 0.7547442696997475
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 549,
+          "mean_price_per_m2": 390479.0686150485,
+          "median_price_per_m2": 397222.22222222225,
+          "pct_vs_city_mean": -15.475815433271878,
+          "pct_vs_city_median": -12.486979166666668
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 1775,
+          "mean_price_per_m2": 433811.42851175263,
+          "median_price_per_m2": 414516.12903225806,
+          "pct_vs_city_mean": -6.095972363548485,
+          "pct_vs_city_median": -8.676915322580648
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 280,
+          "mean_price_per_m2": 444253.4005192373,
+          "median_price_per_m2": 447798.957276652,
+          "pct_vs_city_mean": -3.8356740783378473,
+          "pct_vs_city_median": -1.3442922249876088
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 151,
+          "mean_price_per_m2": 492327.6234390467,
+          "median_price_per_m2": 469011.7252931323,
+          "pct_vs_city_mean": 6.570605841833532,
+          "pct_vs_city_median": 3.3291457286432014
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 479,
+          "mean_price_per_m2": 522468.50789049536,
+          "median_price_per_m2": 509803.92156862747,
+          "pct_vs_city_mean": 13.094985469695853,
+          "pct_vs_city_median": 12.316176470588246
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 273,
+          "mean_price_per_m2": 503902.15771842166,
+          "median_price_per_m2": 494652.40641711233,
+          "pct_vs_city_mean": 9.076061704483852,
+          "pct_vs_city_median": 8.97810828877006
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 191,
+          "mean_price_per_m2": 519914.8067189448,
+          "median_price_per_m2": 516666.6666666667,
+          "pct_vs_city_mean": 12.542204215842778,
+          "pct_vs_city_median": 13.828124999999991
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 904,
+          "mean_price_per_m2": 510266.7307083985,
+          "median_price_per_m2": 514820.59282371297,
+          "pct_vs_city_mean": 10.45375486484006,
+          "pct_vs_city_median": 13.421411856474252
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 2081,
+          "mean_price_per_m2": 432820.60854144086,
+          "median_price_per_m2": 422705.31400966184,
+          "pct_vs_city_mean": -6.310448008402048,
+          "pct_vs_city_median": -6.872735507246375
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 723,
+          "mean_price_per_m2": 464393.6260693485,
+          "median_price_per_m2": 445075.7575757576,
+          "pct_vs_city_mean": 0.523935125942887,
+          "pct_vs_city_median": -1.944247159090895
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 268,
+          "mean_price_per_m2": 404990.3552335273,
+          "median_price_per_m2": 393586.0058309038,
+          "pct_vs_city_mean": -12.334661996312146,
+          "pct_vs_city_median": -13.288083090378999
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 590,
+          "mean_price_per_m2": 467807.9259304234,
+          "median_price_per_m2": 457850.8264027792,
+          "pct_vs_city_mean": 1.2630039642476332,
+          "pct_vs_city_median": 0.8702601918622932
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 233,
+          "mean_price_per_m2": 457411.95423673204,
+          "median_price_per_m2": 463414.6341463415,
+          "pct_vs_city_mean": -0.987336965176977,
+          "pct_vs_city_median": 2.096036585365857
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 777,
+          "mean_price_per_m2": 448366.01145690004,
+          "median_price_per_m2": 454545.45454545453,
+          "pct_vs_city_mean": -2.9454468833717384,
+          "pct_vs_city_median": 0.14204545454545858
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 1777,
+          "mean_price_per_m2": 504197.84217710875,
+          "median_price_per_m2": 490000.0,
+          "pct_vs_city_mean": 9.140066384294787,
+          "pct_vs_city_median": 7.953125000000005
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/kostanay/"
+      }
+    },
+    {
+      "id": "oral",
+      "city": "Oral",
+      "center": {
+        "lat": 51.2333,
+        "lon": 51.3667
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 6896,
+      "city_mean_price_per_m2": 361631.00640799705,
+      "city_median_price_per_m2": 355555.55555555556,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 335897.0986354208,
+        "west_mean": 334606.1439390803,
+        "east_pct_vs_city": -7.1160678472196315,
+        "west_pct_vs_city": -7.47304904448014,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 25,
+          "mean_price_per_m2": 300091.76974359265,
+          "median_price_per_m2": 300000.0,
+          "pct_vs_city_mean": -17.01713502823233,
+          "pct_vs_city_median": -15.625
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 35,
+          "mean_price_per_m2": 330990.2246330101,
+          "median_price_per_m2": 297297.2972972973,
+          "pct_vs_city_mean": -8.472940990136667,
+          "pct_vs_city_median": -16.385135135135144
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 191,
+          "mean_price_per_m2": 338677.32651341415,
+          "median_price_per_m2": 331491.7127071823,
+          "pct_vs_city_mean": -6.347265441250971,
+          "pct_vs_city_median": -6.767955801104986
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 3050,
+          "mean_price_per_m2": 386211.21023801115,
+          "median_price_per_m2": 383333.3333333333,
+          "pct_vs_city_mean": 6.797039909316394,
+          "pct_vs_city_median": 7.8125
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 1123,
+          "mean_price_per_m2": 331952.6677481704,
+          "median_price_per_m2": 332348.59675036924,
+          "pct_vs_city_mean": -8.206801445101519,
+          "pct_vs_city_median": -6.526957163958658
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 268,
+          "mean_price_per_m2": 341041.3462916459,
+          "median_price_per_m2": 338797.81420765026,
+          "pct_vs_city_mean": -5.6935549639019705,
+          "pct_vs_city_median": -4.713114754098369
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 309,
+          "mean_price_per_m2": 345770.68282478617,
+          "median_price_per_m2": 336250.0,
+          "pct_vs_city_mean": -4.3857753627787766,
+          "pct_vs_city_median": -5.429687500000002
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 719,
+          "mean_price_per_m2": 355197.3413992889,
+          "median_price_per_m2": 346534.65346534655,
+          "pct_vs_city_mean": -1.779068966627706,
+          "pct_vs_city_median": -2.537128712871284
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 812,
+          "mean_price_per_m2": 342461.55443640385,
+          "median_price_per_m2": 329666.34429400385,
+          "pct_vs_city_mean": -5.300831961838459,
+          "pct_vs_city_median": -7.2813406673114205
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 216,
+          "mean_price_per_m2": 380728.6358054188,
+          "median_price_per_m2": 368120.12940769526,
+          "pct_vs_city_mean": 5.280971227305531,
+          "pct_vs_city_median": 3.5337863959142846
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 58,
+          "mean_price_per_m2": 281620.676051084,
+          "median_price_per_m2": 262762.99504950497,
+          "pct_vs_city_mean": -22.124853494073538,
+          "pct_vs_city_median": -26.097907642326724
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 3,
+          "mean_price_per_m2": 276312.02131202136,
+          "median_price_per_m2": 254285.7142857143,
+          "pct_vs_city_mean": -23.59282903958674,
+          "pct_vs_city_median": -28.482142857142854
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 17,
+          "mean_price_per_m2": 299370.9110611768,
+          "median_price_per_m2": 275510.20408163266,
+          "pct_vs_city_mean": -17.21647044738679,
+          "pct_vs_city_median": -22.512755102040817
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 20,
+          "mean_price_per_m2": 249646.19521592945,
+          "median_price_per_m2": 206585.8798735511,
+          "pct_vs_city_mean": -30.966595565017673,
+          "pct_vs_city_median": -41.89772128556375
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 26,
+          "mean_price_per_m2": 422998.3721462871,
+          "median_price_per_m2": 421509.75074260624,
+          "pct_vs_city_mean": 16.96960842706463,
+          "pct_vs_city_median": 18.54961739635801
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 24,
+          "mean_price_per_m2": 296569.2278379592,
+          "median_price_per_m2": 287664.3882160131,
+          "pct_vs_city_mean": -17.99120579186019,
+          "pct_vs_city_median": -19.09439081424632
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/uralsk/"
+      }
+    },
+    {
+      "id": "turkestan",
+      "city": "Turkestan",
+      "center": {
+        "lat": 43.2973,
+        "lon": 68.2518
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 294,
+      "city_mean_price_per_m2": 310564.53444846615,
+      "city_median_price_per_m2": 261582.32359230221,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 465265.6498458801,
+        "west_mean": 223723.00941828452,
+        "east_pct_vs_city": 49.812872442807674,
+        "west_pct_vs_city": -27.962473301854686,
+        "east_cheaper_than_west": false
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 0,
+          "mean_price_per_m2": null,
+          "median_price_per_m2": null,
+          "pct_vs_city_mean": null,
+          "pct_vs_city_median": null
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 1,
+          "mean_price_per_m2": 396396.3963963964,
+          "median_price_per_m2": 396396.3963963964,
+          "pct_vs_city_mean": 27.637367576552062,
+          "pct_vs_city_median": 51.5379139357341
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 4,
+          "mean_price_per_m2": 285552.5050067303,
+          "median_price_per_m2": 282575.75757575757,
+          "pct_vs_city_mean": -8.053730116400725,
+          "pct_vs_city_median": 8.02555528032367
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 28,
+          "mean_price_per_m2": 296033.4857663134,
+          "median_price_per_m2": 269642.8642857143,
+          "pct_vs_city_mean": -4.678914386653499,
+          "pct_vs_city_median": 3.0814546574542634
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 60,
+          "mean_price_per_m2": 467891.8613641591,
+          "median_price_per_m2": 450225.2252252252,
+          "pct_vs_city_mean": 50.658497498786105,
+          "pct_vs_city_median": 72.11607383950707
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 27,
+          "mean_price_per_m2": 478884.90143147734,
+          "median_price_per_m2": 500000.0,
+          "pct_vs_city_mean": 54.19819339060481,
+          "pct_vs_city_median": 91.14441416893733
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 5,
+          "mean_price_per_m2": 360207.153064307,
+          "median_price_per_m2": 362318.84057971014,
+          "pct_vs_city_mean": 15.984638652961959,
+          "pct_vs_city_median": 38.510445049954576
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 0,
+          "mean_price_per_m2": null,
+          "median_price_per_m2": null,
+          "pct_vs_city_mean": null,
+          "pct_vs_city_median": null
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 0,
+          "mean_price_per_m2": null,
+          "median_price_per_m2": null,
+          "pct_vs_city_mean": null,
+          "pct_vs_city_median": null
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 7,
+          "mean_price_per_m2": 318106.9530971864,
+          "median_price_per_m2": 316176.4705882353,
+          "pct_vs_city_mean": 2.42861557328653,
+          "pct_vs_city_median": 20.870732489180966
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 1,
+          "mean_price_per_m2": 470219.43573667714,
+          "median_price_per_m2": 470219.43573667714,
+          "pct_vs_city_mean": 51.407963105556576,
+          "pct_vs_city_median": 79.75963714947085
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 9,
+          "mean_price_per_m2": 219013.75390574918,
+          "median_price_per_m2": 187500.0,
+          "pct_vs_city_mean": -29.47882658440143,
+          "pct_vs_city_median": -28.320844686648506
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 31,
+          "mean_price_per_m2": 216740.28382750516,
+          "median_price_per_m2": 200000.0,
+          "pct_vs_city_mean": -30.210870918530397,
+          "pct_vs_city_median": -23.54223433242507
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 114,
+          "mean_price_per_m2": 225805.22162600548,
+          "median_price_per_m2": 222222.22222222222,
+          "pct_vs_city_mean": -27.292012905783125,
+          "pct_vs_city_median": -15.046927036027856
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 7,
+          "mean_price_per_m2": 220736.19536599453,
+          "median_price_per_m2": 226415.09433962265,
+          "pct_vs_city_mean": -28.924210306884667,
+          "pct_vs_city_median": -13.444038866896301
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 0,
+          "mean_price_per_m2": null,
+          "median_price_per_m2": null,
+          "pct_vs_city_mean": null,
+          "pct_vs_city_median": null
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/turkestan/"
+      }
+    },
+    {
+      "id": "petropavl",
+      "city": "Petropavl",
+      "center": {
+        "lat": 54.8667,
+        "lon": 69.15
+      },
+      "study_area": "city_polygon",
+      "radius_km": null,
+      "osm_relation": null,
+      "n_sectors": 16,
+      "n_listings": 3857,
+      "city_mean_price_per_m2": 423156.3619847729,
+      "city_median_price_per_m2": 408823.5294117647,
+      "metric": "sale_price_per_m2_kzt",
+      "currency": "KZT",
+      "east_vs_west": {
+        "east_mean": 395262.2113677071,
+        "west_mean": 407474.93489043444,
+        "east_pct_vs_city": -6.5919251423353415,
+        "west_pct_vs_city": -3.7058233086196046,
+        "east_cheaper_than_west": true
+      },
+      "sectors": [
+        {
+          "sector": 0,
+          "direction": "N",
+          "compass_mid_deg": 0.0,
+          "n": 1348,
+          "mean_price_per_m2": 416238.539711973,
+          "median_price_per_m2": 403042.9249103321,
+          "pct_vs_city_mean": -1.6348146676449682,
+          "pct_vs_city_median": -1.4139608133000636
+        },
+        {
+          "sector": 1,
+          "direction": "NNE",
+          "compass_mid_deg": 22.5,
+          "n": 88,
+          "mean_price_per_m2": 404345.53807837475,
+          "median_price_per_m2": 399218.75,
+          "pct_vs_city_mean": -4.445360059853021,
+          "pct_vs_city_median": -2.3493705035971257
+        },
+        {
+          "sector": 2,
+          "direction": "NE",
+          "compass_mid_deg": 45.0,
+          "n": 32,
+          "mean_price_per_m2": 353028.37144063774,
+          "median_price_per_m2": 346666.6666666667,
+          "pct_vs_city_mean": -16.572595107682364,
+          "pct_vs_city_median": -15.203836930455628
+        },
+        {
+          "sector": 3,
+          "direction": "ENE",
+          "compass_mid_deg": 67.5,
+          "n": 102,
+          "mean_price_per_m2": 401107.44068239484,
+          "median_price_per_m2": 401363.63636363635,
+          "pct_vs_city_mean": -5.210584853069388,
+          "pct_vs_city_median": -1.8247220405493758
+        },
+        {
+          "sector": 4,
+          "direction": "E",
+          "compass_mid_deg": 90.0,
+          "n": 199,
+          "mean_price_per_m2": 399411.5213569208,
+          "median_price_per_m2": 395312.5,
+          "pct_vs_city_mean": -5.611363259783985,
+          "pct_vs_city_median": -3.3048561151079126
+        },
+        {
+          "sector": 5,
+          "direction": "ESE",
+          "compass_mid_deg": 112.5,
+          "n": 116,
+          "mean_price_per_m2": 397571.49588543654,
+          "median_price_per_m2": 385564.27125506074,
+          "pct_vs_city_mean": -6.046196724854402,
+          "pct_vs_city_median": -5.68931494480529
+        },
+        {
+          "sector": 6,
+          "direction": "SE",
+          "compass_mid_deg": 135.0,
+          "n": 150,
+          "mean_price_per_m2": 387971.61342163954,
+          "median_price_per_m2": 377049.18032786885,
+          "pct_vs_city_mean": -8.314833882705386,
+          "pct_vs_city_median": -7.772142941384597
+        },
+        {
+          "sector": 7,
+          "direction": "SSE",
+          "compass_mid_deg": 157.5,
+          "n": 71,
+          "mean_price_per_m2": 410105.61280227307,
+          "median_price_per_m2": 394444.44444444444,
+          "pct_vs_city_mean": -3.0841434408043877,
+          "pct_vs_city_median": -3.5171862509992047
+        },
+        {
+          "sector": 8,
+          "direction": "S",
+          "compass_mid_deg": 180.0,
+          "n": 66,
+          "mean_price_per_m2": 398736.9962732788,
+          "median_price_per_m2": 401763.5246869832,
+          "pct_vs_city_mean": -5.770766531066085,
+          "pct_vs_city_median": -1.7269076305220898
+        },
+        {
+          "sector": 9,
+          "direction": "SSW",
+          "compass_mid_deg": 202.5,
+          "n": 64,
+          "mean_price_per_m2": 458909.8968257145,
+          "median_price_per_m2": 408802.0833333334,
+          "pct_vs_city_mean": 8.449249037221884,
+          "pct_vs_city_median": -0.005245803357301071
+        },
+        {
+          "sector": 10,
+          "direction": "SW",
+          "compass_mid_deg": 225.0,
+          "n": 146,
+          "mean_price_per_m2": 461984.05876828096,
+          "median_price_per_m2": 451315.7894736842,
+          "pct_vs_city_mean": 9.175732724752294,
+          "pct_vs_city_median": 10.39379023097311
+        },
+        {
+          "sector": 11,
+          "direction": "WSW",
+          "compass_mid_deg": 247.5,
+          "n": 378,
+          "mean_price_per_m2": 517618.4877386333,
+          "median_price_per_m2": 509032.7607450895,
+          "pct_vs_city_mean": 22.323220029304338,
+          "pct_vs_city_median": 24.511610541964334
+        },
+        {
+          "sector": 12,
+          "direction": "W",
+          "compass_mid_deg": 270.0,
+          "n": 157,
+          "mean_price_per_m2": 418559.58128307393,
+          "median_price_per_m2": 413612.56544502615,
+          "pct_vs_city_mean": -1.0863078319650499,
+          "pct_vs_city_median": 1.1714188858337415
+        },
+        {
+          "sector": 13,
+          "direction": "WNW",
+          "compass_mid_deg": 292.5,
+          "n": 217,
+          "mean_price_per_m2": 420112.0451267325,
+          "median_price_per_m2": 410714.28571428574,
+          "pct_vs_city_mean": -0.7194307191226712,
+          "pct_vs_city_median": 0.4624871531346386
+        },
+        {
+          "sector": 14,
+          "direction": "NW",
+          "compass_mid_deg": 315.0,
+          "n": 299,
+          "mean_price_per_m2": 392483.1542719692,
+          "median_price_per_m2": 378787.8787878788,
+          "pct_vs_city_mean": -7.2486698696751395,
+          "pct_vs_city_median": -7.346849792892963
+        },
+        {
+          "sector": 15,
+          "direction": "NNW",
+          "compass_mid_deg": 337.5,
+          "n": 424,
+          "mean_price_per_m2": 418138.8405294006,
+          "median_price_per_m2": 401960.7843137255,
+          "pct_vs_city_mean": -1.1857369771868909,
+          "pct_vs_city_median": -1.6786570743405282
+        }
+      ],
+      "source": {
+        "label": "krisha.kz map API (live scrape)",
+        "url": "https://krisha.kz/map/prodazha/kvartiry/petropavlovsk/"
+      }
+    }
+  ]
+}

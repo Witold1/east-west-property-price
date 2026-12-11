@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="docTitle">Cheaper side of town? — Kazakhstan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,600&family=Manrope:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+    />
+  </head>
+  <body>
+    <div class="controls">
+      <div class="unit-toggles">
+        <button type="button" class="unit-cycle" data-cycle="currency" data-i18n-aria="ariaCurrency" aria-label="Currency">$</button>
+        <button type="button" class="unit-cycle" data-cycle="area" data-i18n-aria="ariaArea" aria-label="Area unit">m²</button>
+        <div class="segmented" role="group" data-i18n-aria="ariaLanguage" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true" class="is-active">eng</button>
+          <button type="button" data-lang="ru" aria-pressed="false">rus</button>
+          <button type="button" data-lang="kk" aria-pressed="false">kaz</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="page-header">
+      <h1 data-i18n="title">Cheaper side of town?</h1>
+    </header>
+
+    <main class="stage">
+      <p class="lede" data-i18n="lede">
+        There is a scientific hypothesis that every city in the world has a “cheaper” side — for example east or north. It is often explained by history, terrain, and industrialization. Let’s look at a real-estate “wind rose” for the largest cities of Kazakhstan, a country in Central Asia.
+      </p>
+      <div class="legend">
+        <div class="legend-block legend-block--price">
+          <h2 data-i18n="legendPrice">Price per m² vs city average</h2>
+          <div class="legend-ends">
+            <span class="legend-end legend-end--cheap" data-i18n="legendCheaper">← cheaper</span>
+            <span class="legend-end legend-end--costly" data-i18n="legendCostlier">costlier →</span>
+          </div>
+          <div class="legend-scale" aria-hidden="true">
+            <span>−10%</span>
+            <span>−5%</span>
+            <span>±2%</span>
+            <span>+5%</span>
+            <span>+10%</span>
+          </div>
+          <div class="legend-bar" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="legend-block legend-size-item legend-size-item--compass">
+          <strong data-i18n="legendDirections">Directions</strong>
+          <svg
+            id="legend-compass"
+            class="legend-size-svg legend-compass-svg"
+            viewBox="0 0 120 78"
+            width="120"
+            height="78"
+            aria-hidden="true"
+          ></svg>
+          <span class="legend-size-note" data-i18n="legendCompassNote">16 segments</span>
+        </div>
+        <div class="legend-block legend-size-item legend-size-item--nested">
+          <strong data-i18n="legendCircleSize">Circles</strong>
+          <svg
+            id="legend-city-listings"
+            class="legend-size-svg legend-nested-svg"
+            viewBox="0 0 120 78"
+            width="120"
+            height="78"
+            aria-hidden="true"
+          ></svg>
+          <span class="legend-size-note" data-i18n="legendTotalListings">Total listings, 1000</span>
+        </div>
+        <div class="legend-block legend-size-item legend-size-item--petals">
+          <strong data-i18n="legendSegmentSize">Segments</strong>
+          <svg class="legend-size-svg legend-petal-svg" viewBox="0 0 120 78" width="120" height="78" aria-hidden="true">
+            <g transform="translate(22,70)">
+              <g transform="rotate(45)">
+                <path d="M0 0 L-22.6 -53.1 A58 58 0 0 1 22.6 -53.1 Z" class="legend-petal" />
+                <path d="M0 0 L-16 -37.5 A41 41 0 0 1 16 -37.5 Z" class="legend-petal" />
+                <path d="M0 0 L-11.3 -26.6 A29 29 0 0 1 11.3 -26.6 Z" class="legend-petal legend-petal--inner" />
+                <text
+                  class="legend-petal-caption"
+                  text-anchor="middle"
+                  transform="translate(-25,-30) rotate(-112.5)"
+                  data-i18n="legendMore"
+                >more →</text>
+              </g>
+            </g>
+          </svg>
+          <span class="legend-size-note" data-i18n="legendListingsPerSegment">Listings</span>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <svg id="map" role="img" data-i18n-aria="ariaMap" aria-label="Map of Kazakhstan with city price roses"></svg>
+      </div>
+
+      <section class="city-table-wrap" data-i18n-aria="ariaTable" aria-label="City summary">
+        <table class="city-table">
+          <thead>
+            <tr>
+              <th scope="col" class="is-sortable" data-sort="rank" aria-sort="ascending">#</th>
+              <th scope="col" class="is-sortable" data-sort="name" data-i18n="colCity">City</th>
+              <th scope="col" data-i18n="colStudyArea">Study area</th>
+              <th scope="col" class="is-sortable" data-sort="population" data-i18n="colPopulation">Population</th>
+              <th scope="col" class="is-sortable" data-sort="listings" data-i18n="colListings">Listings</th>
+              <th scope="col" class="is-sortable" data-sort="price" id="price-col-head">Mean price, $ / m²</th>
+            </tr>
+          </thead>
+          <tbody id="city-table-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="page-footer" data-i18n="footerLoading">Loading source notes…</footer>
+
+    <div class="controls controls--bottom">
+      <div class="unit-toggles">
+        <div class="segmented" role="group" data-i18n-aria="ariaMapMode" aria-label="Map extent">
+          <button type="button" data-map="context" aria-pressed="true" class="is-active" data-i18n="mapModeContext">scientific</button>
+          <button type="button" data-map="region" aria-pressed="false" data-i18n="mapModeRegion">simplified</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="study-modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="study-modal-title">
+        <header class="modal-header">
+          <h2 id="study-modal-title" data-i18n="colStudyArea">Study area</h2>
+          <button type="button" class="modal-close" data-close-modal data-i18n-aria="ariaClose" aria-label="Close">×</button>
+        </header>
+        <p class="modal-note" id="study-modal-note"></p>
+        <div id="study-modal-map" role="img" data-i18n-aria="ariaStudyMap" aria-label="City study area map"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
