@@ -81,11 +81,11 @@ function countryName(id) {
 /** Anchor points for country labels on the KZ-framed map */
 const COUNTRY_LABELS = [
   { id: "kz", lon: 66.0, lat: 48.1, focus: true },
-  { id: "ru", lon: 57.1, lat: 55.7 },
+  { id: "ru", lon: 55.8, lat: 54.35 },
   { id: "cn", lon: 85.8, lat: 43.6 },
   { id: "uz", lon: 62.6, lat: 42.15 },
-  { id: "tm", lon: 58.0, lat: 40.05 },
-  { id: "kg", lon: 74.3, lat: 41.25 },
+  { id: "tm", lon: 58.0, lat: 40.45 },
+  { id: "kg", lon: 74.7, lat: 41.25 },
 ];
 
 const DIRECTION_CODES = [
@@ -1068,7 +1068,7 @@ function studyAreaThumb(area) {
 const MAP_PAD = {
   region: [0.03, 0.05, 0.05],
   // Wider sides keep a neighbour fringe and room for the locator
-  context: [0.07, 0.035, 0.012],
+  context: [0.07, 0.06, 0.04],
 };
 /** Short wide screens: keep the whole map within this share of the viewport height */
 const MAP_MAX_VIEWPORT_H = 0.99;
